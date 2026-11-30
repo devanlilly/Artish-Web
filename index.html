@@ -6160,7 +6160,7 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
   $('#galOpenFolder').addEventListener('click', () => app.openFolder());
   $('#galChoose').addEventListener('click', async () => { const f = await app.chooseFolder(); if (f) { G.file = null; store.set('galleryCurrent', null); galleryRender(); toast(app.web ? 'Gallery folder: ' + f : 'Gallery folder changed', 1600); if (app.web && G.enabled && AS.on) gallerySchedule(); } else if (app.web && app.lastError()) toast(app.lastError(), 5000); });
   $('#galReset').addEventListener('click', async () => { await app.resetFolder(); G.file = null; store.set('galleryCurrent', null); galleryRender(); });
-  if (app.web) { // Google Drive (browser version)
+  if (app && app.web) { // Google Drive (browser version)
     $('#galDrive').addEventListener('click', async () => { const f = await app.useDrive(); if (f) { G.file = null; store.set('galleryCurrent', null); galleryRender(); toast('Saving to ' + f, 2600); if (G.enabled && AS.on) gallerySchedule(); } else if (app.lastError()) toast(app.lastError(), 5000); });
     $('#galDriveOff').addEventListener('click', async () => { await app.disconnectDrive(); G.file = null; store.set('galleryCurrent', null); galleryRender(); toast('Disconnected from Google Drive. Your paintings stay in your Drive.', 3200); });
   }
