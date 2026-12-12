@@ -403,6 +403,12 @@ body.uihide #topbar { position: absolute; left: 0; right: 0; top: 0; }
 #radial .sw.locked::after { border-radius: 0; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 11px 11px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 11px 11px no-repeat; }
 #radial .sw.on { box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0, 0, 0, 0.25); }
 #radial.editing .sw { outline: 2px dashed var(--accent); outline-offset: 2px; }
+#radial .radd { background: var(--panel); color: var(--accent); border: 2px dashed var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); font-size: 0; }
+#radial .radd svg { width: 55%; height: 55%; stroke-width: 2.6; }
+#radial .ri.off { display: none; }
+#radial .sw .rdel { display: none; position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); place-items: center; cursor: pointer; z-index: 3; }
+#radial .sw .rdel svg { width: 10px; height: 10px; stroke-width: 3; }
+#radial.editing .sw.extra .rdel { display: grid; }
 #radial .qt { background: var(--panel); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); }
 #radial .qt.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 #radial .rshade { position: absolute; left: 50%; top: 174px; transform: translateX(-50%); padding: 2px 9px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; z-index: 2; box-shadow: var(--shadow); }
@@ -827,7 +833,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
           <select id="harmony" aria-label="Harmony"><option value="comp">Complementary</option><option value="split">Split complementary</option><option value="analog">Analogous</option><option value="tri">Triadic</option><option value="tetra">Tetradic</option></select></div>
           <div class="crow" id="harmonyRow" style="margin-top:8px"></div></div>
         <div class="ctab-c"><span class="sublabel">Recent</span><div class="crow" id="historyRow" style="margin-top:6px"></div></div>
-        <div class="ctab-h" hidden><div class="crow" style="justify-content:space-between"><span class="sublabel">Harmony wheel</span><select id="hwMode" aria-label="Generate a harmony from the current colour"><option value="">Generate…</option><option value="comp">Complementary</option><option value="analog">Analogous</option><option value="tri">Triad</option><option value="split">Split complementary</option><option value="tetra">Tetradic</option></select></div><div id="hw" style="margin-top:8px"></div><span class="hsbread">These 7 colours are your right-click palette. Tap one, then change the colour in the Colour tab to edit it.</span></div>
+        <div class="ctab-h" hidden><div class="crow" style="justify-content:space-between"><span class="sublabel">Harmony wheel</span><select id="hwMode" aria-label="Generate a harmony from the current colour"><option value="">Generate…</option><option value="comp">Complementary</option><option value="analog">Analogous</option><option value="tri">Triad</option><option value="split">Split complementary</option><option value="tetra">Tetradic</option></select></div><div id="hw" style="margin-top:8px"></div><span class="hsbread">These colours are your right-click palette (7 to 12; add more with the + on the ring). Tap one, then change the colour in the Colour tab to edit it.</span></div>
         <div class="ctab-c">
           <div class="crow" style="justify-content:space-between"><span class="sublabel">Palette group</span><span class="hsbread">Right-click a swatch to remove it</span></div>
           <div class="pgbar"><select id="pgSel" aria-label="Palette group"></select><button class="pgb" id="pgNew" title="Make a new palette group">+ Group</button><button class="pgb" id="pgRen" title="Rename this group">Rename</button><button class="pgb danger" id="pgDel" title="Delete this group and its palettes">Delete</button></div>
@@ -1234,7 +1240,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
       <kbd>'</kbd><span>Show or hide the grid</span><kbd>Shift + '</kbd><span>Snap strokes to the grid on or off; hold Ctrl while drawing to paint freely</span>
       <kbd>Ctrl+Z / Ctrl+Shift+Z</kbd><span>Undo and redo</span><kbd>Hold Undo, then slide</kbd><span>Slide left to step back and right to step forward; hold still to keep undoing. The palette also has Undo and Redo</span><kbd>Wheel</kbd><span>Zoom at the cursor; Alt+wheel rotates</span>
       <kbd>Space + drag</kbd><span>Pan; with Shift, rotate. Works with the pen too: map a tablet express key to Space and hold it while you drag</span><kbd>Alt + click</kbd><span>Pick a colour</span><kbd>, and .</kbd><span>Rotate the canvas left and right (Shift: one degree). Set an XP-Pen dial to send these keys, or use Menu → Input → Dial and wheel…</span><kbd>D</kbd><span>Switch the dial and wheel between zoom, rotate and moving through the layers</span>
-      <kbd>Right-click menu: zoom button and circle</kbd><span>Swipe up on the zoom button to zoom in around the cursor, down to zoom out. On the circle, drag around to rotate the view, tap to turn it 15°, Shift-tap to set it upright</span><kbd>M button (top bar)</kbd><span>Opens the manga menu with Text, Speech bubble and Panels. Their keys still work: T, U and P</span><kbd>P</kbd><span>Panel tool: drag a frame on the canvas, choose a layout, press Place panels. Layers added inside a panel are clipped to it</span><kbd>U</kbd><span>Speech bubble tool: tap the canvas, type, drag the dot to aim the tail, then press Place bubble. Choose Freehand at the top to draw the outline yourself: when the lines connect, they become a bubble</span><kbd>T</kbd><span>Text tool: tap the canvas where the text goes, type, then press Place text. To change it later, double-click the text layer or choose Edit text in its menu</span><kbd>Menu, Export timelapse…</kbd><span>Saves a video (or a zip of pictures) of how the painting was made. Artysh keeps a small picture after every stroke while Menu, Advanced, Record timelapse is on. An undone stroke leaves the timelapse too</span><kbd>Brush studio, Pressure curve</kbd><span>Shapes how pen pressure turns into size, opacity and flow for that one brush. Drag the two handles or pick Soft, Firm, S-curve or Steady</span><kbd>Menu, Advanced, Circle lock</kbd><span>Loops you hold still always snap to a circle, like holding Shift</span><kbd>Drag on a palette colour</kbd><span>In the right-click palette, drag up for a lighter shade or down for a darker one (the circle keeps its colour)</span><kbd>Ctrl G</kbd><span>Open the gallery (Windows app)</span><kbd>1 – 9</kbd><span>Pick a favourite brush (star brushes in the brush panel)</span><kbd>M</kbd><span>Symmetry painting on or off (menu: Symmetry…)</span><kbd>X</kbd><span>Swap primary and secondary colour</span><kbd>L / C</kbd><span>Layers, colours</span><kbd>Tab</kbd><span>Hide or show the interface</span><kbd>F</kbd><span>Full-screen mode: hide the interface while drawing</span><kbd>Right-click, pen side button or Q</kbd><span>Palette of 7 colours and 3 quick tools around the cursor (hold and drag, or click). Q opens it at the pen: map a tablet key to Q. The pen button can be changed in the pressure dialog</span><kbd>Ctrl+S</kbd><span>Save a layered project file (.ora)</span><kbd>Cursor (top left)</kbd><span>Freeform, shape (Shift = ellipse), magic select and Transform. Painting stays inside a selection. Drag inside a selection to move its pixels. Delete clears it, Ctrl+I inverts it, Esc deselects</span>
+      <kbd>Right-click menu: zoom button and circle</kbd><span>Swipe up on the zoom button to zoom in around the cursor, down to zoom out. On the circle, drag around to rotate the view, tap to turn it 15°, Shift-tap to set it upright</span><kbd>M button (top bar)</kbd><span>Opens the manga menu with Text, Speech bubble and Panels. Their keys still work: T, U and P</span><kbd>P</kbd><span>Panel tool: drag a frame on the canvas, choose a layout, press Place panels. Layers added inside a panel are clipped to it</span><kbd>U</kbd><span>Speech bubble tool: tap the canvas, type, drag the dot to aim the tail, then press Place bubble. Choose Freehand at the top to draw the outline yourself: when the lines connect, they become a bubble</span><kbd>T</kbd><span>Text tool: tap the canvas where the text goes, type, then press Place text. To change it later, double-click the text layer or choose Edit text in its menu</span><kbd>Menu, Export timelapse…</kbd><span>Saves a video (or a zip of pictures) of how the painting was made. Artysh keeps a small picture after every stroke while Menu, Advanced, Record timelapse is on. An undone stroke leaves the timelapse too</span><kbd>Brush studio, Pressure curve</kbd><span>Shapes how pen pressure turns into size, opacity and flow for that one brush. Drag the two handles or pick Soft, Firm, S-curve or Steady</span><kbd>Menu, Advanced, Circle lock</kbd><span>Loops you hold still always snap to a circle, like holding Shift</span><kbd>Drag on a palette colour</kbd><span>In the right-click palette, drag up for a lighter shade or down for a darker one (the circle keeps its colour)</span><kbd>Ctrl G</kbd><span>Open the gallery (Windows app)</span><kbd>1 – 9</kbd><span>Pick a favourite brush (star brushes in the brush panel)</span><kbd>M</kbd><span>Symmetry painting on or off (menu: Symmetry…)</span><kbd>X</kbd><span>Swap primary and secondary colour</span><kbd>L / C</kbd><span>Layers, colours</span><kbd>Tab</kbd><span>Hide or show the interface</span><kbd>F</kbd><span>Full-screen mode: hide the interface while drawing</span><kbd>Right-click, pen side button or Q</kbd><span>Palette of 7 to 12 colours and quick tools around the cursor (hold and drag, or click). Tap the + on the ring to add the current colour as a new circle; to remove an added one, tap the centre pencil and then its ×. Q opens it at the pen: map a tablet key to Q. The pen button can be changed in the pressure dialog</span><kbd>Ctrl+S</kbd><span>Save a layered project file (.ora)</span><kbd>Cursor (top left)</kbd><span>Freeform, shape (Shift = ellipse), magic select and Transform. Painting stays inside a selection. Drag inside a selection to move its pixels. Delete clears it, Ctrl+I inverts it, Esc deselects</span>
       <kbd>Pen side button</kbd><span>Eyedropper; the eraser end erases</span>
     </div>
     <p><b>XP-Pen and Huion:</b> open the tablet driver, find the pen settings and turn on <b>Windows Ink</b>. Browsers only receive pressure and tilt through Windows Ink. If strokes have no pressure, also check that the browser isn't on the driver's "mouse mode" list.</p>
@@ -3585,16 +3591,17 @@ cv.addEventListener('pointerup', selUp); cv.addEventListener('pointercancel', se
   requestAnimationFrame(selLoop);
 })();
 
-/* right-click palette: 7 colour circles around the cursor, plus 3 quick tools on an outer arc, and a centre pencil to edit colours.
+/* right-click palette: 7 to 12 colour circles around the cursor, plus 3 quick tools on an outer arc, and a centre pencil to edit colours.
    Hold the right button and drag onto a circle, release to choose; or just click to keep it open, then click a circle.
    Click a colour to use it. Turn on the centre pencil (or Shift-click a colour) to change that colour. Esc or a click elsewhere closes it. */
-let palLocks = (() => { const v = store.get('palLocks', null); return Array.isArray(v) && v.length === 7 ? v.map(Boolean) : [false, false, false, false, false, false, false]; })();
+const PAL_MIN = 7, PAL_MAX = 12; /* the first 7 circles always stay; the + adds circles up to 12, they shrink to fit the same ring */
+let palLocks = (() => { const v = store.get('palLocks', null), out = Array.from({ length: PAL_MAX }, () => false); if (Array.isArray(v)) v.slice(0, PAL_MAX).forEach((b, i) => { out[i] = !!b; }); return out; })();
 const isLocked = i => !!palLocks[i];
 const RWD = { R: 148, swR: 72, swD: 38, toolR: 124, toolD: 44, ctrD: 46 };
 const PALETTE_DEFAULT = ['#1f1a17', '#e63946', '#f4a261', '#f2d03b', '#2a9d5c', '#2b7bd6', '#8e5bd0'];
 const isHex6 = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 let palette = store.get('palette7', null);
-if (!Array.isArray(palette) || palette.length !== 7 || !palette.every(isHex6)) palette = PALETTE_DEFAULT.slice();
+if (!Array.isArray(palette) || palette.length < PAL_MIN || palette.length > PAL_MAX || !palette.every(isHex6)) palette = PALETTE_DEFAULT.slice();
 const QUICK = [['brush', 'Paint'], ['smudge', 'Smudge'], ['eraser', 'Erase']];
 const rw = { open: false, hold: false, id: null, x0: 0, y0: 0, t0: 0, moved: false, edit: false, editIdx: -1, items: [], hov: null };
 const radial = document.createElement('div'); radial.id = 'radial'; radial.hidden = true;
@@ -3604,11 +3611,39 @@ colourIn.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opaci
 const polar = (deg, r) => [RWD.R + Math.cos(deg * Math.PI / 180) * r, RWD.R + Math.sin(deg * Math.PI / 180) * r];
 function placeItem(el, x, y, d) { el.style.width = el.style.height = d + 'px'; el.style.left = (x - d / 2) + 'px'; el.style.top = (y - d / 2) + 'px'; }
 function addItem(kind, cls, x, y, d, extra) { const el = document.createElement('button'); el.type = 'button'; el.className = 'ri ' + cls; placeItem(el, x, y, d); radial.appendChild(el); const it = Object.assign({ kind, el, x, y, r: d / 2 }, extra); rw.items.push(it); return it; }
-palette.forEach((c, i) => {
-  const [x, y] = polar(-90 + i * 360 / 7, RWD.swR); const it = addItem('sw', 'sw', x, y, RWD.swD, { i });
-  it.el.style.background = c; it.el.addEventListener('click', e => swClick(i, e.shiftKey));
+const ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+for (let i = 0; i < PAL_MAX; i++) {
+  const it = addItem('sw', 'sw', RWD.R, RWD.R, RWD.swD, { i });
+  if (i >= PAL_MIN) { it.el.classList.add('extra'); const del = document.createElement('span'); del.className = 'rdel'; del.title = 'Remove this colour'; del.setAttribute('aria-label', 'Remove this colour'); del.innerHTML = ICON_X; del.addEventListener('pointerdown', e => e.stopPropagation()); del.addEventListener('click', e => { e.stopPropagation(); palRemove(i); }); it.el.appendChild(del); }
+  it.el.addEventListener('click', e => swClick(i, e.shiftKey));
   it.el.addEventListener('pointerdown', e => swDown(e, i)); it.el.addEventListener('pointerdown', e => fanArm(e, i)); it.el.addEventListener('pointermove', e => swMove(e, i)); it.el.addEventListener('pointerup', e => swUp(e, i)); it.el.addEventListener('pointercancel', () => { rw.sd = null; endShade(); });
-});
+}
+const raddIt = addItem('add', 'radd', RWD.R, RWD.R, RWD.swD, {});
+raddIt.el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>';
+raddIt.el.addEventListener('click', () => { if (rw.noClick) { rw.noClick = false; return; } palAdd(); });
+function layoutRing() { // the colours share the same ring; with more of them each circle gets smaller (38 px for 7 or 8, about 30 px for 12)
+  const n = palette.length, slots = n + (n < PAL_MAX ? 1 : 0), d = Math.min(RWD.swD, Math.floor(2 * Math.PI * RWD.swR / slots * 0.82));
+  for (let i = 0; i < PAL_MAX; i++) {
+    const it = rw.items[i], on = i < n; it.off = !on; it.el.classList.toggle('off', !on); if (!on) continue;
+    it.ang = -90 + i * 360 / slots; const [x, y] = polar(it.ang, RWD.swR); it.x = x; it.y = y; it.r = d / 2; placeItem(it.el, x, y, d); it.el.style.background = palette[i];
+  }
+  raddIt.off = n >= PAL_MAX; raddIt.el.classList.toggle('off', raddIt.off);
+  if (!raddIt.off) { const [x, y] = polar(-90 + n * 360 / slots, RWD.swR); raddIt.x = x; raddIt.y = y; raddIt.r = d / 2; placeItem(raddIt.el, x, y, d); }
+  raddIt.el.title = 'Add a circle with the current colour (' + n + ' of ' + PAL_MAX + ')'; raddIt.el.setAttribute('aria-label', raddIt.el.title);
+}
+function palSaveRing() { store.set('palette7', palette); store.set('palLocks', palLocks); }
+function palAdd() {
+  if (palette.length >= PAL_MAX) { viewLabel('The ring holds up to ' + PAL_MAX + ' colours'); return; }
+  endShade(); fanClose(); const i = palette.length; palette.push(hex(S.color).toLowerCase()); palLocks[i] = false;
+  hwActive = i; store.set('hwActive', i); palSaveRing(); layoutRing(); if (hwReady) renderHW(); syncRadial();
+  viewLabel('Colour added (' + palette.length + ' of ' + PAL_MAX + ')' + (palette.length < PAL_MAX ? '' : ', the ring is full'));
+}
+function palRemove(i) {
+  if (i < PAL_MIN || i >= palette.length) return;
+  endShade(); fanClose(); palette.splice(i, 1); palLocks.splice(i, 1); palLocks.push(false);
+  if (hwActive >= palette.length) hwActive = palette.length - 1; else if (hwActive > i) hwActive--; store.set('hwActive', hwActive);
+  palSaveRing(); layoutRing(); if (hwReady) renderHW(); syncRadial(); viewLabel('Colour removed');
+}
 QUICK.forEach(([t, name], k) => {
   const [x, y] = polar(-150 + k * 60, RWD.toolR); const it = addItem('tool', 'qt', x, y, RWD.toolD, { t });
   const icon = document.querySelector('[data-tool="' + t + '"] svg'); if (icon) it.el.appendChild(icon.cloneNode(true));
@@ -3665,7 +3700,8 @@ function rotDrag(clientX, clientY, d) { // turns the view as the pointer circles
 function syncRadial() {
   const cur = hex(S.color).toLowerCase();
   for (const it of rw.items) {
-    if (it.kind === 'sw') { it.el.classList.toggle('on', palette[it.i].toLowerCase() === cur); it.el.classList.toggle('locked', isLocked(it.i)); it.el.title = rw.edit ? 'Change this colour' : isLocked(it.i) ? 'Locked colour: shading is off. Double-click to unlock.' : 'Use this colour. Drag up for lighter, down for darker. Double-click to lock it. Shift-click to change it.'; it.el.setAttribute('aria-label', it.el.title + ', colour ' + (it.i + 1)); }
+    if (it.off) continue;
+    if (it.kind === 'sw') { it.el.classList.toggle('on', palette[it.i].toLowerCase() === cur); it.el.classList.toggle('locked', isLocked(it.i)); it.el.title = rw.edit ? (it.i >= PAL_MIN ? 'Change this colour, or tap the × to remove it' : 'Change this colour') : isLocked(it.i) ? 'Locked colour: shading is off. Double-click to unlock.' : 'Use this colour. Drag up for lighter, down for darker. Double-click to lock it. Shift-click to change it.'; it.el.setAttribute('aria-label', it.el.title + ', colour ' + (it.i + 1)); }
     else if (it.kind === 'tool') it.el.classList.toggle('on', S.tool === it.t);
     else if (it.kind === 'ctr') { const L = 0.299 * S.color[0] + 0.587 * S.color[1] + 0.114 * S.color[2]; it.el.style.background = hex(S.color); it.el.style.color = L > 0.6 ? '#26211b' : '#fff'; it.el.classList.toggle('on', rw.edit); it.el.title = rw.edit ? 'Done editing' : 'Edit colours'; }
     it.el.classList.toggle('hov', it === rw.hov);
@@ -3726,7 +3762,7 @@ colourIn.addEventListener('input', () => {
 });
 colourIn.addEventListener('change', () => { store.set('palette7', palette); pushHistory(S.color); });
 /* palettes in the right-click menu.
-   Chip under the ring: tap the middle for a list of your palette groups (pick one and its first 7 colours fill the 7 circles), tap an arrow or slide toward one to step through palettes.
+   Chip under the ring: tap the middle for a list of your palette groups (pick one and its colours fill the circles, adding circles up to 12), tap an arrow or slide toward one to step through palettes.
    Hold on a circle for half a second and the active palette's colours fan out around it: pick one and it replaces that circle only. */
 const FAN_MS = 520, FAN_MAX = 40, FAN_CH = 26, FAN_STEP = 30, PSTEP = 44;
 var rchip = null, rlist = null;
@@ -3737,11 +3773,11 @@ rchip.setAttribute('aria-label', 'Palette. Tap to choose one. Slide toward an ar
 radial.appendChild(rchip);
 rw.items.push({ kind: 'pal', el: rchip, x: RWD.R, y: RWD.R * 2 + 20, r: 0, w: 176, h: 28 });
 rlist = document.createElement('div'); rlist.className = 'rlist'; rlist.hidden = true;
-rlist.innerHTML = '<div class="rlh">Load a palette into the 7 circles</div><div class="rlb"></div>'; radial.appendChild(rlist);
+rlist.innerHTML = '<div class="rlh">Load a palette into the ring</div><div class="rlb"></div>'; radial.appendChild(rlist);
 function palSyncChip() {
   if (!rchip) return; const { gr, pal } = pgAct(), n = pal.colors.length;
   rchip.querySelector('.rcn').textContent = pal.name;
-  rchip.title = gr.name + ' · ' + pal.name + ' (' + n + (n === 1 ? ' colour' : ' colours') + '). Tap to choose a palette. Tap an arrow, or slide toward one, to step through palettes. The first 7 colours fill the circles.';
+  rchip.title = gr.name + ' · ' + pal.name + ' (' + n + (n === 1 ? ' colour' : ' colours') + '). Tap to choose a palette. Tap an arrow, or slide toward one, to step through palettes. Its colours fill the circles, adding circles as needed (up to ' + PAL_MAX + ').';
 }
 function palFlat() { const g = pgNow(), out = []; g.groups.forEach((gr, gi) => gr.palettes.forEach((p, pi) => { if (p.colors.length) out.push({ gi, pi }); })); return out; }
 function palStep(dir) {
@@ -3753,10 +3789,10 @@ function palLoad(gi, pi) {
   const g = pgNow(), gr = g.groups[gi], p = gr && gr.palettes[pi]; if (!p || !p.colors.length) return;
   endShade(); fanClose(); listClose();
   g.gi = gi; g.pi = pi; pgSave(); S.palette = p.colors;
-  const n = Math.min(7, p.colors.length); for (let k = 0; k < n; k++) { palette[k] = p.colors[k]; rw.items[k].el.style.background = palette[k]; }
-  store.set('palette7', palette); if (hwReady) renderHW(); if (openPanel === '#pColor') renderColorPanel();
+  const n = Math.min(PAL_MAX, p.colors.length); for (let k = 0; k < n; k++) { palette[k] = p.colors[k].toLowerCase(); if (palLocks[k] === undefined) palLocks[k] = false; }
+  palSaveRing(); layoutRing(); if (hwReady) renderHW(); if (openPanel === '#pColor') renderColorPanel();
   palSyncChip(); syncRadial();
-  viewLabel(gr.name + ' · ' + p.name + (p.colors.length > 7 ? ' (first 7 of ' + p.colors.length + ')' : p.colors.length < 7 ? ' (' + p.colors.length + (p.colors.length === 1 ? ' colour' : ' colours') + ')' : ''));
+  viewLabel(gr.name + ' · ' + p.name + (p.colors.length > PAL_MAX ? ' (first ' + PAL_MAX + ' of ' + p.colors.length + ')' : p.colors.length < palette.length ? ' (' + p.colors.length + (p.colors.length === 1 ? ' colour' : ' colours') + ')' : ''));
 }
 function palTap(clientX) { const r = rchip.getBoundingClientRect(), f = (clientX - r.left) / r.width; if (f < 0.24) palStep(-1); else if (f > 0.76) palStep(1); else palList(); }
 function listClose() { if (!rlist) return; rlist.hidden = true; rw.listOpen = false; }
@@ -3767,7 +3803,7 @@ function palList() {
     const h = document.createElement('div'); h.className = 'rlg'; h.textContent = gr.name; body.appendChild(h);
     gr.palettes.forEach((p, pi) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rlp'; b.disabled = !p.colors.length;
-      const dots = document.createElement('span'); dots.className = 'rld'; p.colors.slice(0, 7).forEach(c => { const d = document.createElement('i'); d.style.background = c; dots.appendChild(d); });
+      const dots = document.createElement('span'); dots.className = 'rld'; p.colors.slice(0, PAL_MAX).forEach(c => { const d = document.createElement('i'); d.style.background = c; dots.appendChild(d); });
       const nm = document.createElement('span'); nm.className = 'rln'; nm.textContent = p.name;
       const ct = document.createElement('span'); ct.className = 'rlc'; ct.textContent = p.colors.length ? String(p.colors.length) : 'empty';
       b.append(nm, dots, ct); if (gi === g.gi && pi === g.pi) { b.classList.add('on'); cur = b; }
@@ -3785,7 +3821,7 @@ rchip.addEventListener('click', e => { if (e.detail === 0) palList(); });
 function fanSpots(i, n) {
   const R = RWD.R, arcs = []; let left = n, r = 112;
   while (left > 0) { const m = Math.floor(1.75 * r / FAN_STEP) + 1, c = Math.min(m, left); arcs.push({ r, c }); left -= c; r += FAN_STEP; }
-  const a0 = (-90 + i * 360 / 7) * Math.PI / 180, W = rw.sw || 99999, H = rw.sh || 99999, lo = FAN_CH / 2 + 4; let best = null;
+  const a0 = (rw.items[i].ang != null ? rw.items[i].ang : -90 + i * 360 / 7) * Math.PI / 180, W = rw.sw || 99999, H = rw.sh || 99999, lo = FAN_CH / 2 + 4; let best = null;
   for (let k = 0; k <= 24; k++) {
     const phi = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 15 * Math.PI / 180, pts = []; let bad = 0;
     for (const a of arcs) for (let j = 0; j < a.c; j++) {
@@ -3842,6 +3878,7 @@ document.addEventListener('pointerup', fanDocEnd, true); document.addEventListen
 function hitRadial(clientX, clientY) {
   const r = radial.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top; let best = null, bd = 1e9;
   for (const it of rw.items) {
+    if (it.off) continue;
     if (rw.fan && it.kind !== 'fan' && it !== rw.fan.src) continue;
     let d; if (it.w) d = Math.abs(x - it.x) <= it.w / 2 + 3 && Math.abs(y - it.y) <= it.h / 2 + 3 ? 0 : 1e9; else { d = Math.hypot(x - it.x, y - it.y); if (d > it.r + 3) d = 1e9; }
     if (d < bd) { best = it; bd = d; }
@@ -3878,32 +3915,32 @@ cv.addEventListener('pointerup', e => {
   if (!(rw.open && rw.hold && e.pointerId === rw.id && (e.button === 2 || e.pointerType === 'pen'))) return;
   try { cv.releasePointerCapture(e.pointerId); } catch (_) { /* already released */ }
   rw.hold = false;
-  if (rw.moved) { const it = rw.hov; if (it && it.kind === 'pal') { if (!(rw.palD && rw.palD.total)) palTap(e.clientX); syncRadial(); return; } if (it && it.kind === 'fan') fanPick(it); else if (it && it.kind === 'sw') useColour(it.i, rw.shade); else if (it && it.kind === 'tool' && S.tool !== it.t) setTool(it.t); else if (it && it.kind === 'act') it.fn(); else if (it && it.kind === 'rot' && !(rw.rotD && rw.rotD.total > 0.05)) { if (shiftDown) rotTo(0); else rotBy(RSTEP); } closeRadial(); }
+  if (rw.moved) { const it = rw.hov; if (it && it.kind === 'pal') { if (!(rw.palD && rw.palD.total)) palTap(e.clientX); syncRadial(); return; } if (it && it.kind === 'add') { palAdd(); return; } if (it && it.kind === 'fan') fanPick(it); else if (it && it.kind === 'sw') useColour(it.i, rw.shade); else if (it && it.kind === 'tool' && S.tool !== it.t) setTool(it.t); else if (it && it.kind === 'act') it.fn(); else if (it && it.kind === 'rot' && !(rw.rotD && rw.rotD.total > 0.05)) { if (shiftDown) rotTo(0); else rotBy(RSTEP); } closeRadial(); }
   else if (performance.now() - rw.t0 > 350) closeRadial();
   else syncRadial();
 });
 radial.addEventListener('contextmenu', e => e.preventDefault());
 
 /* harmony wheel (Colour panel): shows the same 7 colours as the right-click palette. The active slot follows whatever you edit with the colour wheel or hex field. */
-var hwActive = clamp(Math.round(store.get('hwActive', 0)) || 0, 0, 6), hwReady = false;
-function hwSync() { store.set('palette7', palette); for (const it of rw.items) if (it.kind === 'sw') it.el.style.background = palette[it.i]; renderHW(); }
+var hwActive = clamp(Math.round(store.get('hwActive', 0)) || 0, 0, palette.length - 1), hwReady = false;
+function hwSync() { store.set('palette7', palette); for (const it of rw.items) if (it.kind === 'sw' && !it.off) it.el.style.background = palette[it.i]; renderHW(); }
 function hwWrite() { if (!hwReady) return; palette[hwActive] = hex(S.color).toLowerCase(); hwSync(); }
 function hwPick(i) { hwActive = i; store.set('hwActive', i); const c = parseHex(palette[i]); if (c) setColor(c); renderHW(); }
 function renderHW() {
   const box = $('#hw'); if (!box) return; box.innerHTML = '<div class="hwrim"></div>'; const R = 108, pos = (a, r) => 'left:' + (R + Math.cos(a) * r) + 'px;top:' + (R + Math.sin(a) * r) + 'px;';
   palette.forEach((c, i) => {
     const hue = rgb2hsv(...parseHex(c))[0], m = document.createElement('div'); m.className = 'hwm'; m.style.cssText = pos(hue * Math.PI * 2 - Math.PI / 2, 103) + 'background:' + c; box.appendChild(m);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'hws' + (i === hwActive ? ' on' : ''); b.style.cssText = pos(-Math.PI / 2 + i * Math.PI * 2 / 7, 68) + 'background:' + c; b.title = 'Colour ' + (i + 1) + ' ' + c.toUpperCase() + (i === hwActive ? ' (editing)' : ''); b.setAttribute('aria-label', b.title); b.addEventListener('click', () => hwPick(i)); box.appendChild(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hws' + (i === hwActive ? ' on' : ''); const hd = palette.length > 9 ? 28 : 36; b.style.cssText = pos(-Math.PI / 2 + i * Math.PI * 2 / palette.length, 68) + 'width:' + hd + 'px;height:' + hd + 'px;margin:' + (-hd / 2) + 'px 0 0 ' + (-hd / 2) + 'px;background:' + c; b.title = 'Colour ' + (i + 1) + ' ' + c.toUpperCase() + (i === hwActive ? ' (editing)' : ''); b.setAttribute('aria-label', b.title); b.addEventListener('click', () => hwPick(i)); box.appendChild(b);
   });
   const ctr = document.createElement('div'); ctr.className = 'hwc'; ctr.style.background = hex(S.color); box.appendChild(ctr);
 }
 $('#hwMode').addEventListener('change', e => {
   const mode = e.target.value; e.target.value = ''; if (!mode) return;
   const [h, s, v] = S.hsv, offs = { comp: [0, 0.5], analog: [-1 / 6, -1 / 12, 0, 1 / 12, 1 / 6], tri: [0, 1 / 3, 2 / 3], split: [0, 5 / 12, 7 / 12], tetra: [0, 0.25, 0.5, 0.75] }[mode];
-  palette = Array.from({ length: 7 }, (_, i) => { const k = Math.floor(i / offs.length), o = offs[i % offs.length]; return hex(k === 0 ? hsv2rgb(h + o, s, v) : k === 1 ? hsv2rgb(h + o, s * 0.55, Math.min(1, v + 0.2)) : hsv2rgb(h + o, s, v * 0.6)); });
+  palette = Array.from({ length: palette.length }, (_, i) => { const k = Math.floor(i / offs.length), o = offs[i % offs.length]; return hex(k === 0 ? hsv2rgb(h + o, s, v) : k === 1 ? hsv2rgb(h + o, s * 0.55, Math.min(1, v + 0.2)) : hsv2rgb(h + o, s, v * 0.6)); });
   hwSync(); toast('Right-click palette set from the ' + e.target.options[[...e.target.options].findIndex(o => o.value === mode)].text.toLowerCase() + ' harmony', 1800);
 });
-hwReady = true; if (openPanel === '#pColor') renderHW();
+layoutRing(); hwReady = true; if (openPanel === '#pColor') renderHW();
 /* the Colour panel has two tabs: Colour (wheel, harmony, recent, palette) and Harmony wheel (the 7-colour right-click palette), which keeps the panel short */
 let colorTab = store.get('colorTab', 'c') === 'h' ? 'h' : 'c';
 function colorTabRefresh() {
