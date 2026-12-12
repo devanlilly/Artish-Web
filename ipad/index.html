@@ -3564,7 +3564,22 @@ function setUIHidden(hide, quiet) { // the canvas area grows or shrinks by the h
   S.uiHidden = hide; $('#topbar').style.visibility = hide ? 'hidden' : ''; $('#rail').style.visibility = hide ? 'hidden' : ''; $('#zoomChip').style.visibility = hide ? 'hidden' : ''; $('#sizeBalls').style.visibility = hide ? 'hidden' : ''; $('#scBtn').style.visibility = hide ? 'hidden' : ''; if (hide) closePanels(); if (hide && !quiet) toast('Interface hidden — Tab or four-finger tap to show', 1400); }
 function toggleUI() { setUIHidden(!S.uiHidden); }
 // Full-screen mode: when on, the interface hides as soon as a stroke starts and stays out of the way until you ask for it back.
+function browserFullscreen(on) {
+  try {
+    const d = document, el = d.documentElement, cur = d.fullscreenElement || d.webkitFullscreenElement;
+    const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (on && !cur && !standalone) { const req = el.requestFullscreen || el.webkitRequestFullscreen; if (req) { const r = req.call(el); if (r && r.catch) r.catch(() => { /* this browser keeps its bars */ }); } }
+    else if (!on && cur) { const ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) { const r = ex.call(d); if (r && r.catch) r.catch(() => { /* already out */ }); } }
+  } catch (_) { /* not available here */ }
+}
+function onBrowserFullscreenChange() { // swiping down or Safari's close button leaves Safari's full screen: Artysh's mode follows
+  if (!(document.fullscreenElement || document.webkitFullscreenElement) && S.fullscreen && S.browserFs) { S.browserFs = false; setFullscreenMode(false); }
+  else if (document.fullscreenElement || document.webkitFullscreenElement) S.browserFs = true;
+  setTimeout(() => { if (typeof resize === 'function') resize(); }, 60);
+}
+document.addEventListener('fullscreenchange', onBrowserFullscreenChange); document.addEventListener('webkitfullscreenchange', onBrowserFullscreenChange);
 function setFullscreenMode(on) {
+  browserFullscreen(on);
   S.fullscreen = on; store.set('fullscreen', on); renderMenu();
   if (!on && S.uiHidden) setUIHidden(false);
   toast(on ? 'Full-screen mode on — the interface hides when you start drawing. Move to the top edge, press Tab, Esc or F to bring it back' : 'Full-screen mode off', on ? 2600 : 1000);
