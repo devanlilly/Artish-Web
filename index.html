@@ -59,6 +59,8 @@ html.ios input:not([type=range]):not([type=checkbox]):not([type=radio]):not([typ
 :root[data-theme="material"] .pill.primary { box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.12), 0 1px 5px 0 rgba(0, 0, 0, 0.2); }
 :root[data-theme="material"] .phead { background: #d32f2f; color: #fff; --ink: #fff; --ink-2: rgba(255, 255, 255, 0.86); --panel-2: rgba(255, 255, 255, 0.2); --line: rgba(255, 255, 255, 0.34); --accent: #fff; --accent-ink: #d32f2f; }
 :root[data-theme="material"] .menu button:hover, :root[data-theme="material"] .tb:hover { background-color: color-mix(in srgb, currentColor 10%, transparent); }
+/* menus that open from the red app bar (the select menu) are white cards: give them the page colours back, or their text turns white and vanishes */
+:root[data-theme="material"] #topbar .menu { --ink: #212121; --ink-2: #757575; --accent: #d32f2f; --panel-2: #f5f5f5; --line: rgba(0, 0, 0, 0.12); color: var(--ink); }
 /* Material Artysh: Material Design look in the Artysh logo colours: white surfaces, deep violet app bar, hot pink accent, lavender tints */
 :root[data-theme="matartysh"] {
   --bg: #ece8f5; --chrome: #ffffff; --panel: #ffffff; --panel-2: #f3effc; --line: rgba(60, 30, 110, 0.13);
@@ -79,6 +81,8 @@ html.ios input:not([type=range]):not([type=checkbox]):not([type=radio]):not([typ
 :root[data-theme="matartysh"] .pill.primary { box-shadow: 0 2px 2px 0 rgba(30, 10, 70, 0.14), 0 3px 1px -2px rgba(30, 10, 70, 0.12), 0 1px 5px 0 rgba(30, 10, 70, 0.2); }
 :root[data-theme="matartysh"] .phead { background: #5a2ea6; color: #fff; --ink: #fff; --ink-2: rgba(255, 255, 255, 0.88); --panel-2: rgba(255, 255, 255, 0.2); --line: rgba(255, 255, 255, 0.34); --accent: #ff7ac2; --accent-ink: #3a1670; }
 :root[data-theme="matartysh"] .menu button:hover, :root[data-theme="matartysh"] .tb:hover { background-color: color-mix(in srgb, currentColor 10%, transparent); }
+/* menus that open from the violet app bar (the select menu) are white cards: give them the page colours back so their text stays readable */
+:root[data-theme="matartysh"] #topbar .menu { --ink: #241b33; --ink-2: #6f6685; --accent: #e8238a; --panel-2: #f3effc; --line: rgba(60, 30, 110, 0.13); color: var(--ink); }
 /* Ink and Paper: white and black with hard outlines, flat offset shadows, a faint screentone dot pattern on the bars, one blue accent */
 :root[data-theme="inkpaper"] { --bg:#efefe9; --chrome:#ffffff; --panel:#ffffff; --panel-2:#f1f1ec; --line:rgba(0,0,0,.85); --ink:#000; --ink-2:#4a4a4a; --accent:#1f3cff; --accent-ink:#fff; --well:#e2e2da; --well-2:#e2e2da; --well-glow:0; --danger:#d4001a; --r:2px; --shadow:4px 4px 0 rgba(0,0,0,.9); color-scheme:light; }
 :root[data-theme="inkpaper"] #topbar, :root[data-theme="inkpaper"] .panel, :root[data-theme="inkpaper"] .menu, :root[data-theme="inkpaper"] #rail { border:2px solid #000; }
@@ -128,7 +132,7 @@ html.ios input:not([type=range]):not([type=checkbox]):not([type=radio]):not([typ
 :root[data-theme^="glass"] .panel { top: 68px; max-height: calc(100% - 82px); }
 :root[data-theme^="glass"] .menu { border-radius: 18px; }
 :root[data-theme^="glass"] .dialog { border-radius: 28px; }
-:root[data-theme^="glass"] :is(#topbar, #rail, .refwin, .panel, .menu, .dialog, #toast, #zoomChip, #scBtn, #sizeBalls .ball, #tfBar, #epStrip, #bubMode, .vslider .label) {
+:root[data-theme^="glass"] :is(#topbar, #rail, .refwin, .panel, .menu, .dialog, #toast, #zoomChip, #scBtn, #sizeBalls .ball, #tfBar, #selBar, #epStrip, #bubMode, .vslider .label) {
   background: linear-gradient(135deg, var(--glass-hi), rgba(255, 255, 255, 0) 42%), var(--panel);
   -webkit-backdrop-filter: blur(24px) saturate(185%); backdrop-filter: blur(24px) saturate(185%); border: 1px solid var(--line); box-shadow: var(--shadow); }
 :root[data-theme^="glass"] #topbar, :root[data-theme^="glass"] #rail { background: linear-gradient(135deg, var(--glass-hi), rgba(255, 255, 255, 0) 42%), var(--chrome); }
@@ -156,7 +160,14 @@ html.ios input:not([type=range]):not([type=checkbox]):not([type=radio]):not([typ
 .gtile.gcol { border-style: solid; } .gtile.gcol .gimg { background: var(--panel); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; padding: 2px; place-items: stretch; }
 .gtile.gcol .gimg > .gm { background: repeating-conic-gradient(rgba(128,128,128,.14) 0 25%, transparent 0 50%) 0 0 / 12px 12px; border-radius: 6px; overflow: hidden; } .gtile.gcol .gimg > .gm img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gtile.gcol .gcount { position: absolute; top: 6px; right: 6px; background: rgba(30,24,20,0.72); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; pointer-events: none; }
-.gtile.dropok { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } .gtile[draggable=true] .gimg { cursor: grab; }
+.gtile.dropok { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.gtile.dragging { opacity: .45; }
+#galDropBar { position: absolute; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; box-sizing: border-box; background: var(--panel); border: 2px dashed var(--accent); border-radius: 12px; box-shadow: var(--shadow); }
+#galDropBar[hidden] { display: none; }
+#galDropBar .gh { font-size: 12px; color: var(--ink-2); margin: 0 4px 0 2px; }
+#galDropBar .dchip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font-size: 12.5px; cursor: copy; user-select: none; }
+#galDropBar .dchip.over { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+#galDropBar .dchip.cur { opacity: .5; cursor: default; } .gtile[draggable=true] .gimg { cursor: grab; }
 .gbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 2px 2px 6px; } .gbar b { font-size: 15px; }
 .gpop { position: fixed; z-index: 100000; min-width: 190px; max-width: 280px; max-height: 320px; overflow: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .gpop button { display: block; width: 100%; text-align: left; padding: 7px 10px; border-radius: 8px; font-size: 13px; background: transparent; border: 0; color: inherit; } .gpop button:hover { background: var(--panel-2); }
@@ -363,6 +374,11 @@ body.uihide #topbar { position: absolute; left: 0; right: 0; top: 0; }
 #tfBar[hidden] { display: none; }
 #tfBar button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
 #tfBar button.go { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+#selBar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); z-index: 56; }
+#selBar[hidden] { display: none; }
+#selBar button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+#selBar button.go { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+#selBar .sep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 2px; }
 #gridCv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
 #dlgGrid .pill.on, #dlgTone .pill.on { background: var(--accent); color: var(--accent-ink); }
 #dlgGrid .gridrow { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13.5px; cursor: pointer; }
@@ -745,6 +761,7 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius
   .vslider { height: 96px; }
   #toast { white-space: normal; text-align: center; max-width: calc(100vw - 24px); border-radius: 14px; }
   #tfBar { max-width: calc(100vw - 16px); } #tfBar button { padding: 8px 9px; }
+  #selBar { max-width: calc(100vw - 16px); } #selBar button { padding: 8px 9px; }
   .menu.selm { min-width: 170px; }
 }
 @media (max-width: 640px), (pointer: coarse) { #btnPal { display: grid; } }
@@ -833,7 +850,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
           <select id="harmony" aria-label="Harmony"><option value="comp">Complementary</option><option value="split">Split complementary</option><option value="analog">Analogous</option><option value="tri">Triadic</option><option value="tetra">Tetradic</option></select></div>
           <div class="crow" id="harmonyRow" style="margin-top:8px"></div></div>
         <div class="ctab-c"><span class="sublabel">Recent</span><div class="crow" id="historyRow" style="margin-top:6px"></div></div>
-        <div class="ctab-h" hidden><div class="crow" style="justify-content:space-between"><span class="sublabel">Harmony wheel</span><select id="hwMode" aria-label="Generate a harmony from the current colour"><option value="">Generate…</option><option value="comp">Complementary</option><option value="analog">Analogous</option><option value="tri">Triad</option><option value="split">Split complementary</option><option value="tetra">Tetradic</option></select></div><div id="hw" style="margin-top:8px"></div><span class="hsbread">These colours are your right-click palette (7 to 12; add more with the + on the ring). Tap one, then change the colour in the Colour tab to edit it.</span></div>
+        <div class="ctab-h" hidden><div class="crow" style="justify-content:space-between"><span class="sublabel">Harmony wheel</span><select id="hwMode" aria-label="Generate a harmony from the current colour"><option value="">Generate…</option><option value="comp">Complementary</option><option value="analog">Analogous</option><option value="tri">Triad</option><option value="split">Split complementary</option><option value="tetra">Tetradic</option></select></div><div id="hw" style="margin-top:8px"></div><span class="hsbread">These colours are your Splash menu palette (7 to 12; add more with the + on the ring). Tap one, then change the colour in the Colour tab to edit it.</span></div>
         <div class="ctab-c">
           <div class="crow" style="justify-content:space-between"><span class="sublabel">Palette group</span><span class="hsbread">Right-click a swatch to remove it</span></div>
           <div class="pgbar"><select id="pgSel" aria-label="Palette group"></select><button class="pgb" id="pgNew" title="Make a new palette group">+ Group</button><button class="pgb" id="pgRen" title="Rename this group">Rename</button><button class="pgb danger" id="pgDel" title="Delete this group and its palettes">Delete</button></div>
@@ -905,7 +922,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
         <hr><button type="button" id="inputToggle" aria-expanded="false" aria-controls="inputGroup" title="Show or hide the input options"><span>Input</span><span class="thmcur"><i class="chev" aria-hidden="true"></i></span></button>
         <div id="inputGroup" class="mgroup" hidden>
         <button data-act="finger" class="chk" id="mFinger">Paint with finger</button>
-        <button data-act="rightmenu" class="chk" id="mRightMenu" title="Right-clicking the canvas with a mouse opens the colour and brush circle. Turn this off if you do not want it to appear.">Right-click menu</button>
+        <button data-act="rightmenu" class="chk" id="mRightMenu" title="The Splash menu is the colour and brush circle that opens when you right-click the canvas, press the pen side button or press Q. Turn this off and none of those open it.">Splash menu</button>
         <button data-act="pressure">Pressure and smoothing…</button>
         <button data-act="dial" title="Make the mouse wheel or a tablet dial (like the XP-Pen dial) rotate the canvas instead of zooming">Dial and wheel…</button>
         <button data-act="sym" class="chk" id="mSym">Symmetry…<kbd>M</kbd></button>
@@ -1137,7 +1154,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
     <h2>Pressure and smoothing</h2><p>Applies to every brush. Softer pressure makes light strokes register heavier.</p>
     <div class="hs"><label for="prGamma">Pressure softness</label><output id="prGammaOut"></output><input id="prGamma" type="range" min="0.35" max="2.2" step="0.01"></div>
     <div class="hs"><label for="prSmooth">Extra smoothing on every brush</label><output id="prSmoothOut"></output><input id="prSmooth" type="range" min="0" max="0.6" step="0.01"></div>
-    <div class="hs"><label for="penBtn">Pen side button</label><output></output><select id="penBtn"><option value="palette">Colour palette</option><option value="pick">Eyedropper</option></select></div>
+    <div class="hs"><label for="penBtn">Pen side button</label><output></output><select id="penBtn"><option value="palette">Splash menu</option><option value="pick">Eyedropper</option></select></div>
     <canvas id="prCurve" width="240" height="140" style="width:240px;height:140px;display:block;margin:8px auto;border-radius:8px;background:var(--panel-2)"></canvas>
     <div class="actions"><button class="pill primary" data-close>Done</button></div>
   </div></div>
@@ -1240,7 +1257,7 @@ The "plus" and "x" icons are derived from Feather: The MIT License (MIT), Copyri
       <kbd>'</kbd><span>Show or hide the grid</span><kbd>Shift + '</kbd><span>Snap strokes to the grid on or off; hold Ctrl while drawing to paint freely</span>
       <kbd>Ctrl+Z / Ctrl+Shift+Z</kbd><span>Undo and redo</span><kbd>Hold Undo, then slide</kbd><span>Slide left to step back and right to step forward; hold still to keep undoing. The palette also has Undo and Redo</span><kbd>Wheel</kbd><span>Zoom at the cursor; Alt+wheel rotates</span>
       <kbd>Space + drag</kbd><span>Pan; with Shift, rotate. Works with the pen too: map a tablet express key to Space and hold it while you drag</span><kbd>Alt + click</kbd><span>Pick a colour</span><kbd>, and .</kbd><span>Rotate the canvas left and right (Shift: one degree). Set an XP-Pen dial to send these keys, or use Menu → Input → Dial and wheel…</span><kbd>D</kbd><span>Switch the dial and wheel between zoom, rotate and moving through the layers</span>
-      <kbd>Right-click menu: zoom button and circle</kbd><span>Swipe up on the zoom button to zoom in around the cursor, down to zoom out. On the circle, drag around to rotate the view, tap to turn it 15°, Shift-tap to set it upright</span><kbd>M button (top bar)</kbd><span>Opens the manga menu with Text, Speech bubble and Panels. Their keys still work: T, U and P</span><kbd>P</kbd><span>Panel tool: drag a frame on the canvas, choose a layout, press Place panels. Layers added inside a panel are clipped to it</span><kbd>U</kbd><span>Speech bubble tool: tap the canvas, type, drag the dot to aim the tail, then press Place bubble. Choose Freehand at the top to draw the outline yourself: when the lines connect, they become a bubble</span><kbd>T</kbd><span>Text tool: tap the canvas where the text goes, type, then press Place text. To change it later, double-click the text layer or choose Edit text in its menu</span><kbd>Menu, Export timelapse…</kbd><span>Saves a video (or a zip of pictures) of how the painting was made. Artysh keeps a small picture after every stroke while Menu, Advanced, Record timelapse is on. An undone stroke leaves the timelapse too</span><kbd>Brush studio, Pressure curve</kbd><span>Shapes how pen pressure turns into size, opacity and flow for that one brush. Drag the two handles or pick Soft, Firm, S-curve or Steady</span><kbd>Menu, Advanced, Circle lock</kbd><span>Loops you hold still always snap to a circle, like holding Shift</span><kbd>Drag on a palette colour</kbd><span>In the right-click palette, drag up for a lighter shade or down for a darker one (the circle keeps its colour)</span><kbd>Ctrl G</kbd><span>Open the gallery (Windows app)</span><kbd>1 – 9</kbd><span>Pick a favourite brush (star brushes in the brush panel)</span><kbd>M</kbd><span>Symmetry painting on or off (menu: Symmetry…)</span><kbd>X</kbd><span>Swap primary and secondary colour</span><kbd>L / C</kbd><span>Layers, colours</span><kbd>Tab</kbd><span>Hide or show the interface</span><kbd>F</kbd><span>Full-screen mode: hide the interface while drawing</span><kbd>Right-click, pen side button or Q</kbd><span>Palette of 7 to 12 colours and quick tools around the cursor (hold and drag, or click). Tap the + on the ring to add the current colour as a new circle; to remove an added one, tap the centre pencil and then its ×. Q opens it at the pen: map a tablet key to Q. The pen button can be changed in the pressure dialog</span><kbd>Ctrl+S</kbd><span>Save a layered project file (.ora)</span><kbd>Cursor (top left)</kbd><span>Freeform, shape (Shift = ellipse), magic select and Transform. Painting stays inside a selection. Drag inside a selection to move its pixels. Delete clears it, Ctrl+I inverts it, Esc deselects</span>
+      <kbd>Splash menu: zoom button and circle</kbd><span>Swipe up on the zoom button to zoom in around the cursor, down to zoom out. On the circle, drag around to rotate the view, tap to turn it 15°, Shift-tap to set it upright</span><kbd>M button (top bar)</kbd><span>Opens the manga menu with Text, Speech bubble and Panels. Their keys still work: T, U and P</span><kbd>P</kbd><span>Panel tool: drag a frame on the canvas, choose a layout, press Place panels. Layers added inside a panel are clipped to it</span><kbd>U</kbd><span>Speech bubble tool: tap the canvas, type, drag the dot to aim the tail, then press Place bubble. Choose Freehand at the top to draw the outline yourself: when the lines connect, they become a bubble</span><kbd>T</kbd><span>Text tool: tap the canvas where the text goes, type, then press Place text. To change it later, double-click the text layer or choose Edit text in its menu</span><kbd>Menu, Export timelapse…</kbd><span>Saves a video (or a zip of pictures) of how the painting was made. Artysh keeps a small picture after every stroke while Menu, Advanced, Record timelapse is on. An undone stroke leaves the timelapse too</span><kbd>Brush studio, Pressure curve</kbd><span>Shapes how pen pressure turns into size, opacity and flow for that one brush. Drag the two handles or pick Soft, Firm, S-curve or Steady</span><kbd>Menu, Advanced, Circle lock</kbd><span>Loops you hold still always snap to a circle, like holding Shift</span><kbd>Drag on a palette colour</kbd><span>In the Splash menu, drag up for a lighter shade or down for a darker one (the circle keeps its colour)</span><kbd>Ctrl G</kbd><span>Open the gallery (Windows app)</span><kbd>1 – 9</kbd><span>Pick a favourite brush (star brushes in the brush panel)</span><kbd>M</kbd><span>Symmetry painting on or off (menu: Symmetry…)</span><kbd>X</kbd><span>Swap primary and secondary colour</span><kbd>L / C</kbd><span>Layers, colours</span><kbd>Tab</kbd><span>Hide or show the interface</span><kbd>F</kbd><span>Full-screen mode: hide the interface while drawing</span><kbd>Right-click, pen side button or Q</kbd><span>Opens the Splash menu (turn it on or off in Menu, Input): palette of 7 to 12 colours and quick tools around the cursor (hold and drag, or click). Tap the + on the ring to add the current colour as a new circle; to remove an added one, tap the centre pencil and then its ×. Q opens it at the pen: map a tablet key to Q. The pen button can be changed in the pressure dialog</span><kbd>Ctrl+S</kbd><span>Save a layered project file (.ora)</span><kbd>Cursor (top left)</kbd><span>Freeform, shape (Shift = ellipse), magic select and Transform. Painting stays inside a selection. To select several areas, press Add in the bar at the bottom (or hold Ctrl while you select); Remove (or Alt) cuts an area out. Drag inside a selection to move its pixels. Delete clears it, Ctrl+I inverts it, Esc deselects</span>
       <kbd>Pen side button</kbd><span>Eyedropper; the eraser end erases</span>
     </div>
     <p><b>XP-Pen and Huion:</b> open the tablet driver, find the pen settings and turn on <b>Windows Ink</b>. Browsers only receive pressure and tilt through Windows Ink. If strokes have no pressure, also check that the browser isn't on the driver's "mouse mode" list.</p>
@@ -1629,6 +1646,8 @@ vec4 applyStroke(vec4 d, vec2 p){
   return s+d*(1.0-s.a);
 }`;
 
+const FS_OVER = H + `uniform vec2 uDoc; uniform sampler2D uA; uniform sampler2D uB; in vec2 vDoc; out vec4 o;
+void main(){ vec2 uv=vDoc/uDoc; vec4 a=texture(uA,uv); vec4 b=texture(uB,uv); o=a+b*(1.0-a.a); }`; // Border pens: the stroke's own colour on top, its border colour underneath
 const FS_COMMIT = H + `uniform vec2 uDoc; uniform sampler2D uDst; in vec2 vDoc; out vec4 o;
 ${STROKE_FN}
 void main(){ o=applyStroke(texture(uDst,vDoc/uDoc),vDoc); }`;
@@ -1819,7 +1838,7 @@ class Engine {
     const gl = this.gl;
     this.prog = {
       dab: this._program(VS_DAB, FS_DAB), wet: this._program(VS_DAB, FS_WET), patch: this._program(VS_UNIT, FS_PATCH),
-      commit: this._program(VS_QUAD, FS_COMMIT), comp: this._program(VS_QUAD, FS_COMPOSITE), present: this._program(VS_PRESENT, FS_PRESENT),
+      commit: this._program(VS_QUAD, FS_COMMIT), over: this._program(VS_QUAD, FS_OVER), comp: this._program(VS_QUAD, FS_COMPOSITE), present: this._program(VS_PRESENT, FS_PRESENT),
       adjust: this._program(VS_QUAD, FS_ADJUST), tone: this._program(VS_QUAD, FS_TONE), blur: this._program(VS_QUAD, FS_BLUR), noise: this._program(VS_QUAD, FS_NOISE), halftone: this._program(VS_QUAD, FS_HALFTONE), chroma: this._program(VS_QUAD, FS_CHROMA), speed: this._program(VS_QUAD, FS_SPEED), shprep: this._program(VS_QUAD, FS_SHPREP), shcomp: this._program(VS_QUAD, FS_SHCOMP), mixsel: this._program(VS_QUAD, FS_MIXSEL), thumb: this._program(VS_QUAD, FS_THUMB),
     };
     this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
@@ -1900,7 +1919,7 @@ class Engine {
     w = Math.min(Math.round(w), this.maxTex); h = Math.min(Math.round(h), this.maxTex);
     for (const l of this.layers) { this._free(l.t); if (l.mask) this._free(l.mask.t); } this.maskLayer = null;
     for (const e of this.undoStack.concat(this.redoStack)) this._dropEntry(e);
-    ['strokeT', 'tail', 'scratch', 'pre', 'compA', 'compB', 'gA', 'gB'].forEach(k => { this._free(this[k]); this[k] = null; });
+    ['strokeT', 'strokeI', 'strokeB', 'tail', 'scratch', 'pre', 'compA', 'compB', 'gA', 'gB'].forEach(k => { this._free(this[k]); this[k] = null; });
     this.W = w; this.H = h; this.layers = []; this.groups = Object.create(null); this.undoStack = []; this.redoStack = []; this.undoBytes = 0;
     this.stroke = null; this.fillState = null; this.adjustPreview = null;
     this.bg = { color: opts.bgColor || [1, 1, 1], visible: opts.bgVisible !== false };
@@ -2062,6 +2081,15 @@ class Engine {
       strokeJit: [(rnd() - 0.5) * (b.strokeHue || 0), (rnd() - 0.5) * (b.strokeSat || 0), (rnd() - 0.5) * (b.strokeBri || 0)],
       zoom: opts.zoom || 1, firstDab: true, shape: null, pcurve: Array.isArray(b.pressureCurve) && b.pressureCurve.length === 4 ? pressureLUT(b.pressureCurve) : null,
     };
+    // Border pen: every stamp is also painted bigger, in the border colour, underneath the stroke, so the stroke keeps a coloured edge all the way along
+    if (tool === 'brush' && (b.border || 0) > 0 && mode !== 'wet' && mode !== 'smudge') {
+      let bc = st.color2; const hx = typeof b.borderHex === 'string' ? b.borderHex.replace('#', '') : '';
+      if (b.borderSrc === 'own' && /^[0-9a-f]{6}$/i.test(hx)) bc = [0, 2, 4].map(i => parseInt(hx.slice(i, i + 2), 16) / 255);
+      if (layer.isMask) { const v = 0.299 * bc[0] + 0.587 * bc[1] + 0.114 * bc[2]; bc = [v, v, v]; }
+      st.border = clamp(b.border, 0, 2); st.borderCol = bc;
+      if (b.taperEnd > 0) st.brush = Object.assign({}, b, { taperEnd: 0 }); // an end taper is drawn as a separate preview layer that could not carry the border, so border pens taper only at the start
+      for (const k of ['strokeI', 'strokeB']) if (!this[k] || this[k].w !== this.W || this[k].h !== this.H) { this._free(this[k]); this[k] = this._target(this.W, this.H); }
+    }
     this.stroke = st;
     this._blit(layer.t, this.pre, this._full());
     this._changed('stroke');
@@ -2170,7 +2198,7 @@ class Engine {
     return c;
   }
   _grow(dab) {
-    const st = this.stroke; const r = dab.size * 0.75 + 2; const bb = [dab.x - r, dab.y - r, dab.x + r, dab.y + r];
+    const st = this.stroke; const r = dab.size * 0.75 * (st.border ? 1 + 2 * st.border : 1) + 2; const bb = [dab.x - r, dab.y - r, dab.x + r, dab.y + r];
     st.bbox = st.bbox ? [Math.min(st.bbox[0], bb[0]), Math.min(st.bbox[1], bb[1]), Math.max(st.bbox[2], bb[2]), Math.max(st.bbox[3], bb[3])] : bb;
     this.markDirty(bb); return bb;
   }
@@ -2192,6 +2220,20 @@ class Engine {
     gl.uniform1f(p.u.uDepth, b.grainDepth ?? 0.6); gl.uniform1f(p.u.uGContrast, b.grainContrast ?? 1); gl.uniform1f(p.u.uGBright, b.grainBright || 0);
   }
   _drawInstances(target, count) {
+    const st = this.stroke;
+    if (st && st.border && target === this.strokeT && this.strokeI && this.strokeB) {
+      const D = this.instData, k = 1 + 2 * st.border, bc = st.borderCol; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      this._drawInstancesRaw(this.strokeI, count);
+      for (let i = 0; i < count; i++) { const o = i * 12, r = D[o + 2] * k * 0.75 + 2; x0 = Math.min(x0, D[o] - r); y0 = Math.min(y0, D[o + 1] - r); x1 = Math.max(x1, D[o] + r); y1 = Math.max(y1, D[o + 1] + r); D[o + 2] *= k; D[o + 4] = bc[0]; D[o + 5] = bc[1]; D[o + 6] = bc[2]; }
+      this._drawInstancesRaw(this.strokeB, count);
+      const r = this._clipRect([x0, y0, x1, y1]); if (r[2] <= r[0] || r[3] <= r[1]) return;
+      const gl = this.gl, p = this.prog.over; gl.useProgram(p.p); this._bindTarget(this.strokeT); gl.disable(gl.BLEND);
+      this._tex2(p, 'uA', this.strokeI.tex); this._tex2(p, 'uB', this.strokeB.tex); this._quad(p, r);
+      return;
+    }
+    this._drawInstancesRaw(target, count);
+  }
+  _drawInstancesRaw(target, count) {
     const gl = this.gl, st = this.stroke, p = this.prog.dab;
     gl.useProgram(p.p); this._bindTarget(target); gl.uniform2f(p.u.uDoc, this.W, this.H);
     this._setGrainUniforms(p, st.brush);
@@ -2255,8 +2297,8 @@ class Engine {
   strokeReplacePath(points, pressure, closed) {
     const st = this.stroke; if (!st || st.mode === 'wet' || st.mode === 'smudge') return false;
     // a closed shape must be a closed ring: tapering would make its start and end thin and leave a nick where they meet
-    if (!st.brushOrig) st.brushOrig = st.brush; st.brush = closed ? Object.assign({}, st.brushOrig, { taperStart: 0, taperEnd: 0 }) : st.brushOrig;
-    if (st.bbox) { this._clear(this.strokeT, this._clipRect(st.bbox)); this.markDirty(st.bbox); }
+    if (!st.brushOrig) st.brushOrig = st.border && st.brush.taperEnd > 0 ? Object.assign({}, st.brush, { taperEnd: 0 }) : st.brush; st.brush = closed ? Object.assign({}, st.brushOrig, { taperStart: 0, taperEnd: 0 }) : st.brushOrig;
+    if (st.bbox) { const cr = this._clipRect(st.bbox); this._clear(this.strokeT, cr); if (st.border) { this._clear(this.strokeI, cr); this._clear(this.strokeB, cr); } this.markDirty(st.bbox); }
     if (st.tailBox) { this._clear(this.tail, this._clipRect(st.tailBox)); this.markDirty(st.tailBox); }
     st.bbox = null; st.pending = []; st.tailBox = null; this.instCount = 0;
     st.dist = 0; st.carry = 0; st.sx = points[0][0]; st.sy = points[0][1]; st.sp = pressure; st.speed = 0;
@@ -2290,7 +2332,7 @@ class Engine {
         const before = this._read(this.pre, r);
         entry = { type: 'pixels', layer: st.layer, rect: r, before, after: null, label: st.tool === 'eraser' ? 'Erase' : st.tool === 'smudge' ? 'Smudge' : 'Brush stroke' };
         this._pushUndo(entry);
-        this._clear(this.strokeT, r);
+        this._clear(this.strokeT, r); if (st.border) { this._clear(this.strokeI, r); this._clear(this.strokeB, r); }
         st.layer.thumbV++; this.markDirty(r);
       }
     }
@@ -2301,7 +2343,7 @@ class Engine {
     if (st.bbox) {
       const r = this._clipRect([st.bbox[0] - 2, st.bbox[1] - 2, st.bbox[2] + 2, st.bbox[3] + 2]);
       if (st.mode === 'wet' || st.mode === 'smudge') this._blit(this.pre, st.layer.t, r);
-      this._clear(this.strokeT, r); this.markDirty(r);
+      this._clear(this.strokeT, r); if (st.border) { this._clear(this.strokeI, r); this._clear(this.strokeB, r); } this.markDirty(r);
     }
     if (st.tailBox) { this._clear(this.tail, this._clipRect(st.tailBox)); this.markDirty(st.tailBox); }
     this.instCount = 0; this.stroke = null; this._changed('stroke');
@@ -2687,7 +2729,7 @@ const BASE = { shape: 'round', grain: 'none', grainMode: 'texturized', grainScal
   taperStart: 0, taperEnd: 0, taperTip: 0.15, taperOpacity: false, render: 'glaze', flow: 1, wetEdges: 0,
   pull: 0.5, charge: 0.7, attack: 0.85, dilution: 0, baseLoad: 0.15, wetBlur: 0, mix: 'pigment',
   stampHue: 0, stampSat: 0, stampBri: 0, strokeHue: 0, strokeSat: 0, strokeBri: 0, pressureSecondary: 0, pressureHue: 0, pressureBri: 0,
-  pressureCurve: null, pressureSize: 0.5, pressureOpacity: 0, pressureFlow: 0, tiltSize: 0, tiltOpacity: 0, speedSize: 0, speedOpacity: 0, sizeMin: 1, sizeMax: 60 };
+  pressureCurve: null, pressureSize: 0.5, pressureOpacity: 0, pressureFlow: 0, tiltSize: 0, tiltOpacity: 0, speedSize: 0, speedOpacity: 0, border: 0, borderSrc: 'secondary', borderHex: '#ffd23f', sizeMin: 1, sizeMax: 60 };
 const PRESETS = [
   { id: 'hb', name: 'Graphite HB', set: 'Sketch', shape: 'pencil', grain: 'pencil', grainScale: 0.45, grainDepth: 0.65, spacing: 0.07, pressureSize: 0.45, pressureOpacity: 0.75, tiltSize: 0.8, tiltOpacity: 0.45, tiltRoundness: 0.6, rotation: 'pen', flow: 0.85, streamline: 0.12, sizeMin: 1, sizeMax: 30, def: 0.25 },
   { id: '6b', name: 'Soft 6B', set: 'Sketch', shape: 'pencil', grain: 'paper', grainScale: 0.7, grainDepth: 0.75, spacing: 0.06, pressureSize: 0.3, pressureOpacity: 0.9, tiltSize: 1.1, tiltRoundness: 0.8, rotation: 'pen', flow: 0.7, sizeMin: 2, sizeMax: 50, def: 0.35 },
@@ -2701,6 +2743,8 @@ const PRESETS = [
   { id: 'drybr', name: 'Dry Brush Ink', set: 'Ink', shape: 'round', render: 'uniform', count: 9, strand: 1, jitterOpacity: 0.45, grain: 'paper', grainMode: 'texturized', grainScale: 0.45, grainDepth: 0.6, grainContrast: 1.5, spacing: 0.05, pressureSize: 0.55, pressureOpacity: 0.25, speedOpacity: 0.45, speedSize: 0.1, taperStart: 12, taperEnd: 60, taperTip: 0.1, taperOpacity: true, streamline: 0.3, sizeMin: 4, sizeMax: 120, def: 0.4 },
   { id: 'drybristle', name: 'Dry Bristle Ink', set: 'Ink', shape: 'round', render: 'uniform', count: 26, strand: 1, hairWidth: 2.3, rag: 0.8, strandVar: 0.3, grain: 'paper', grainMode: 'texturized', grainScale: 0.5, grainDepth: 0.35, grainContrast: 1.6, spacing: 0.02, pressureSize: 0.3, pressureOpacity: 0, speedOpacity: 0.12, taperStart: 26, taperEnd: 150, taperTip: 0.06, taperOpacity: true, streamline: 0.35, sizeMin: 10, sizeMax: 240, def: 0.5 },
   { id: 'maru', name: 'Maru Pen', set: 'Ink', shape: 'round', render: 'uniform', spacing: 0.04, pressureSize: 0.75, taperStart: 8, taperEnd: 16, taperTip: 0.08, streamline: 0.5, sizeMin: 1, sizeMax: 24, def: 0.2 },
+  { id: 'outline', name: 'Outline Pen', set: 'Ink', shape: 'round', render: 'uniform', spacing: 0.04, pressureSize: 0.6, taperStart: 12, taperTip: 0.25, streamline: 0.45, border: 0.3, borderSrc: 'secondary', sizeMin: 2, sizeMax: 120, def: 0.3 },
+  { id: 'outlinemk', name: 'Outline Marker', set: 'Ink', shape: 'round', render: 'uniform', spacing: 0.03, pressureSize: 0, streamline: 0.4, border: 0.22, borderSrc: 'own', borderHex: '#ffd23f', sizeMin: 4, sizeMax: 200, def: 0.3 },
   { id: 'marker', name: 'Marker', set: 'Ink', shape: 'round', render: 'uniform', flow: 0.8, spacing: 0.04, pressureSize: 0, streamline: 0.4, sizeMin: 4, sizeMax: 120, def: 0.25 },
   { id: 'flatfill', name: 'Flat Fill', set: 'Ink', shape: 'round', render: 'uniform', spacing: 0.03, pressureSize: 0, pressureOpacity: 0, streamline: 0.3, sizeMin: 2, sizeMax: 300, def: 0.3 },
   { id: 'hairstr', name: 'Hair Strands', set: 'Ink', shape: 'round', render: 'uniform', count: 5, strand: 1, spacing: 0.04, pressureSize: 0.7, taperStart: 20, taperEnd: 50, taperTip: 0.02, streamline: 0.55, sizeMin: 4, sizeMax: 80, def: 0.3 },
@@ -3178,8 +3222,10 @@ function sampleOf(ev) {
 }
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
-  if (e.button === 2 && drawPtr === null && ((e.pointerType === 'mouse' && S.rightMenu) || (e.pointerType === 'pen' && S.penBtn === 'palette'))) { openRadial(e); return; }
-  if (e.pointerType === 'pen' && (e.buttons & 2) && S.penBtn === 'palette' && drawPtr === null) { openRadial(e); return; }
+  /* Splash menu (right-click menu): mouse right-click, pen side button and Q all obey Menu > Input > Splash menu. When it is off, the pen side button set to the Splash menu does nothing, so it never paints or picks by surprise */
+  if (drawPtr === null && S.penBtn === 'palette' && !S.rightMenu && e.pointerType === 'pen' && (e.button === 2 || (e.buttons & 2))) { if (rw.open) closeRadial(); return; }
+  if (e.button === 2 && drawPtr === null && S.rightMenu && (e.pointerType === 'mouse' || (e.pointerType === 'pen' && S.penBtn === 'palette'))) { openRadial(e); return; }
+  if (e.pointerType === 'pen' && (e.buttons & 2) && S.penBtn === 'palette' && S.rightMenu && drawPtr === null) { openRadial(e); return; }
   if (rw.open) { closeRadial(); return; }
   if (openPanel || $$('.menu.float').length) { closePanels(); return; }
   const pos = local(e);
@@ -3500,6 +3546,37 @@ const SEL_MODES = [['lasso', 'Freeform select', '<path d="M3.704 14.467A10 8 0 0
 function selUI() { $('#btnSel').classList.toggle('on', !!S.selTool); $$('[data-tool]').forEach(b => b.classList.toggle('on', !S.selTool && !PEN.on && !S.textTool && !S.bubbleTool && !S.panelTool && b.dataset.tool === S.tool)); cv.style.cursor = S.selTool || S.bubbleTool || S.panelTool || PEN.on ? 'crosshair' : S.textTool ? 'text' : ''; mangaRefresh(); }
 function setSelTool(k) { if (k && PEN.on) penExit(); if (k && S.panelTool) panelExit(); if (k && S.bubbleTool) bubbleExit(); if (k && S.textTool) textExit(); if (TF.on) tfCommit(); S.selTool = k; if (!k) selClear(); closeMenus(); selUI(); if (k === 'transform') tfBegin(); if (k) toast(SEL_MODES.find(m => m[0] === k)[3], 3000); }
 function selClear() { sel = null; selDirty = true; }
+/* several areas in one selection: New replaces, Add joins the new area to the selection, Remove cuts it out.
+   Pick one in the bar at the bottom while a select tool is on, or hold Ctrl (add) or Alt (remove) for one selection.
+   It is still one selection, so painting, fill, gradient, adjustments, Delete, moving and Transform work on every part of it. */
+S.selOp = 'new';
+function selOpFor(e) { return e && (e.ctrlKey || e.metaKey) ? 'add' : e && e.altKey ? 'sub' : S.selOp; }
+let selNextOp = 'new';
+function selCombine(x, y, w, h, mask) {
+  const op = selNextOp; selNextOp = 'new';
+  if (op === 'new' || !sel) { if (op === 'sub') return; setSel(x, y, w, h, mask); return; }
+  const a = sel; let x0 = a.x, y0 = a.y, x1 = a.x + a.w, y1 = a.y + a.h;
+  if (op === 'add') { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); }
+  const W = x1 - x0, H = y1 - y0, m = new Uint8Array(W * H);
+  for (let j = 0; j < a.h; j++) { const row = (a.y - y0 + j) * W + a.x - x0; for (let i = 0; i < a.w; i++) if (a.mask[j * a.w + i]) m[row + i] = 1; }
+  const v = op === 'add' ? 1 : 0;
+  for (let j = 0; j < h; j++) { const gy = y + j - y0; if (gy < 0 || gy >= H) continue; for (let i = 0; i < w; i++) { if (!mask[j * w + i]) continue; const gx = x + i - x0; if (gx >= 0 && gx < W) m[gy * W + gx] = v; } }
+  let bx0 = W, by0 = H, bx1 = -1, by1 = -1; /* shrink the box to what is still selected */
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (m[j * W + i]) { if (i < bx0) bx0 = i; if (i > bx1) bx1 = i; if (j < by0) by0 = j; if (j > by1) by1 = j; }
+  if (bx1 < 0) { selClear(); toast('Nothing is selected now', 1200); return; }
+  const nw = bx1 - bx0 + 1, nh = by1 - by0 + 1, nm = new Uint8Array(nw * nh);
+  for (let j = 0; j < nh; j++) nm.set(m.subarray((by0 + j) * W + bx0, (by0 + j) * W + bx0 + nw), j * nw);
+  setSel(x0 + bx0, y0 + by0, nw, nh, nm);
+}
+const selBar = document.createElement('div'); selBar.id = 'selBar'; selBar.hidden = true; stage.appendChild(selBar);
+[['new', 'New', 'Each selection replaces the one before'], ['add', 'Add', 'Each selection is added to what is already selected. You can also hold Ctrl'], ['sub', 'Remove', 'Each selection is cut out of what is selected. You can also hold Alt']].forEach(([k, t, tip]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.op = k; b.textContent = t; b.title = tip;
+  b.addEventListener('click', () => { S.selOp = k; selBarSync(); toast(k === 'new' ? 'New: each selection replaces the last' : k === 'add' ? 'Add: select more areas (or hold Ctrl)' : 'Remove: cut areas out of the selection (or hold Alt)', 1600); });
+  selBar.appendChild(b);
+});
+selBar.appendChild(Object.assign(document.createElement('span'), { className: 'sep' }));
+{ const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Deselect'; b.title = 'Clear the whole selection (Esc)'; b.addEventListener('click', () => selClear()); selBar.appendChild(b); }
+function selBarSync() { selBar.hidden = !(S.selTool && S.selTool !== 'transform' && !TF.on); selBar.querySelectorAll('[data-op]').forEach(b => b.classList.toggle('go', b.dataset.op === S.selOp)); }
 $('#btnSel').addEventListener('click', e => {
   if ($$('.menu.float.selm').length) { closeMenus(); return; }
   closePanels(); const m = document.createElement('div'); m.className = 'menu float selm'; const tb = $('#topbar').getBoundingClientRect(), b = e.currentTarget.getBoundingClientRect();
@@ -3516,9 +3593,9 @@ function setSel(x, y, w, h, mask) {
 }
 function rasterSel(trace, bx0, by0, bx1, by1) {
   const x0 = Math.max(0, Math.floor(bx0)), y0 = Math.max(0, Math.floor(by0)), x1 = Math.min(engine.W, Math.ceil(bx1)), y1 = Math.min(engine.H, Math.ceil(by1)), w = x1 - x0, h = y1 - y0;
-  if (w < 1 || h < 1) { selClear(); return; }
+  if (w < 1 || h < 1) { if (selNextOp === 'new') selClear(); selNextOp = 'new'; return; }
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.translate(-x0, -y0); g.fillStyle = '#000'; trace(g); g.fill();
-  const d = g.getImageData(0, 0, w, h).data, mask = new Uint8Array(w * h); for (let i = 0; i < mask.length; i++) mask[i] = d[i * 4 + 3] > 127 ? 1 : 0; setSel(x0, y0, w, h, mask);
+  const d = g.getImageData(0, 0, w, h).data, mask = new Uint8Array(w * h); for (let i = 0; i < mask.length; i++) mask[i] = d[i * 4 + 3] > 127 ? 1 : 0; selCombine(x0, y0, w, h, mask);
 }
 function tracePath(g, d) {
   g.beginPath();
@@ -3536,15 +3613,16 @@ function wandSelect(px, py) {
     const p = st.pop(), cx = p % W, cy = (p / W) | 0; if (cx < x0) x0 = cx; if (cx > x1) x1 = cx; if (cy < y0) y0 = cy; if (cy > y1) y1 = cy;
     for (const n of [cx > 0 ? p - 1 : -1, cx < W - 1 ? p + 1 : -1, cy > 0 ? p - W : -1, cy < H - 1 ? p + W : -1]) { if (n < 0 || seen[n]) continue; seen[n] = 1; if (ok(n)) { inm[n] = 1; st.push(n); } }
   }
-  const w = x1 - x0 + 1, h = y1 - y0 + 1, mask = new Uint8Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) mask[j * w + i] = inm[(y0 + j) * W + x0 + i]; setSel(x0, y0, w, h, mask);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, mask = new Uint8Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) mask[j * w + i] = inm[(y0 + j) * W + x0 + i]; selCombine(x0, y0, w, h, mask);
 }
 function selDown(e, pos) {
   if (S.selTool === 'transform') { tfDown(e, pos); return; }
   if (engine.adjustPreview || engine.fillState) return;
   const [x, y] = engine.screenToDoc(pos.x, pos.y); try { cv.setPointerCapture(e.pointerId); } catch (_) { /* capture unavailable */ }
-  if (sel && selHas(x, y)) { if (!engine.active.visible) { toast('This layer is hidden. Show it to move pixels.'); return; } selDrag = { kind: 'move', id: e.pointerId, sx: x, sy: y, dx: 0, dy: 0, lifted: false }; return; }
-  if (S.selTool === 'wand') { wandSelect(x, y); return; }
-  selDrag = { kind: 'new', id: e.pointerId, k: S.selTool, sx: x, sy: y, cx: x, cy: y, pts: [[x, y]], shift: e.shiftKey };
+  const op = selOpFor(e);
+  if (op === 'new' && sel && selHas(x, y)) { if (!engine.active.visible) { toast('This layer is hidden. Show it to move pixels.'); return; } selDrag = { kind: 'move', id: e.pointerId, sx: x, sy: y, dx: 0, dy: 0, lifted: false }; return; }
+  if (S.selTool === 'wand') { selNextOp = op; wandSelect(x, y); return; }
+  selDrag = { kind: 'new', id: e.pointerId, k: S.selTool, sx: x, sy: y, cx: x, cy: y, pts: [[x, y]], shift: e.shiftKey, op };
 }
 function liftMove(dx, dy) {
   const d = selDrag, s = sel, L = engine.active, W = engine.W, H = engine.H;
@@ -3565,7 +3643,7 @@ function liftMove(dx, dy) {
 cv.addEventListener('pointermove', e => {
   if (TF.drag) { tfMove(e); return; }
   const pos = local(e), [x, y] = engine.screenToDoc(pos.x, pos.y);
-  if (!selDrag) { if (S.selTool && !e.buttons) cv.style.cursor = selHas(x, y) ? 'move' : 'crosshair'; return; }
+  if (!selDrag) { if (S.selTool && !e.buttons) cv.style.cursor = selOpFor(e) === 'new' && selHas(x, y) ? 'move' : selOpFor(e) === 'add' ? 'copy' : 'crosshair'; return; }
   if (e.pointerId !== selDrag.id) return;
   if (selDrag.kind === 'new') { selDrag.cx = x; selDrag.cy = y; selDrag.shift = e.shiftKey; if (selDrag.k === 'lasso') selDrag.pts.push([x, y]); }
   else liftMove(Math.round(x - selDrag.sx), Math.round(y - selDrag.sy));
@@ -3575,17 +3653,19 @@ const selUp = e => {
   const d = selDrag; if (!d || e.pointerId !== d.id) return; selDrag = null; selDirty = true;
   if (d.kind === 'move') { if (d.lifted && (d.dx || d.dy)) { engine._pushUndo({ type: 'pixels', layer: d.layer, rect: engine._full(), before: d.orig, after: null, label: 'Move' }); d.layer.thumbV++; sel.x += d.dx; sel.y += d.dy; engine.markDirty(); selSkip = true; engine._changed('pixels'); selSkip = false; } return; }
   d.shift = e.shiftKey || d.shift; const xs = d.pts.map(p => p[0]), ys = d.pts.map(p => p[1]);
-  if (d.k === 'lasso') { if (d.pts.length < 3) { selClear(); return; } rasterSel(g => tracePath(g, d), Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)); }
-  else { if (Math.abs(d.cx - d.sx) < 2 || Math.abs(d.cy - d.sy) < 2) { selClear(); return; } rasterSel(g => tracePath(g, d), Math.min(d.sx, d.cx), Math.min(d.sy, d.cy), Math.max(d.sx, d.cx), Math.max(d.sy, d.cy)); }
+  const keep = (d.op || 'new') !== 'new'; selNextOp = d.op || 'new';
+  if (d.k === 'lasso') { if (d.pts.length < 3) { selNextOp = 'new'; if (!keep) selClear(); return; } rasterSel(g => tracePath(g, d), Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)); }
+  else { if (Math.abs(d.cx - d.sx) < 2 || Math.abs(d.cy - d.sy) < 2) { selNextOp = 'new'; if (!keep) selClear(); return; } rasterSel(g => tracePath(g, d), Math.min(d.sx, d.cx), Math.min(d.sy, d.cy), Math.max(d.sx, d.cx), Math.max(d.sy, d.cy)); }
 };
 cv.addEventListener('pointerup', selUp); cv.addEventListener('pointercancel', selUp);
 (function selLoop() {
+  if (selBar.hidden === !!(S.selTool && S.selTool !== 'transform' && !TF.on)) selBarSync();
   if (sel || selDrag || selDirty || TF.on) {
     const r = stage.getBoundingClientRect(), W = Math.round(r.width * engine.dpr), H = Math.round(r.height * engine.dpr); if (selCv.width !== W || selCv.height !== H) { selCv.width = W; selCv.height = H; }
     sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, W, H); selDirty = false;
     const m = engine._viewMat(), sc = Math.hypot(m.a, m.b) || 1; sctx.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
     if (sel && !TF.on) { sctx.imageSmoothingEnabled = false; sctx.drawImage(sel.img, sel.x + (selDrag && selDrag.kind === 'move' ? selDrag.dx : 0), sel.y + (selDrag && selDrag.kind === 'move' ? selDrag.dy : 0)); }
-    if (selDrag && selDrag.kind === 'new') { tracePath(sctx, selDrag); sctx.lineWidth = 1.5 / sc; sctx.setLineDash([6 / sc, 4 / sc]); sctx.strokeStyle = '#fff'; sctx.stroke(); sctx.lineDashOffset = 5 / sc; sctx.strokeStyle = '#000'; sctx.stroke(); sctx.setLineDash([]); sctx.lineDashOffset = 0; }
+    if (selDrag && selDrag.kind === 'new') { tracePath(sctx, selDrag); sctx.lineWidth = 1.5 / sc; sctx.setLineDash([6 / sc, 4 / sc]); sctx.strokeStyle = selDrag.op === 'sub' ? '#ff5a66' : selDrag.op === 'add' ? '#7fe0a0' : '#fff'; sctx.stroke(); sctx.lineDashOffset = 5 / sc; sctx.strokeStyle = '#000'; sctx.stroke(); sctx.setLineDash([]); sctx.lineDashOffset = 0; }
     if (TF.on) tfDrawHandles();
   }
   requestAnimationFrame(selLoop);
@@ -3938,7 +4018,7 @@ $('#hwMode').addEventListener('change', e => {
   const mode = e.target.value; e.target.value = ''; if (!mode) return;
   const [h, s, v] = S.hsv, offs = { comp: [0, 0.5], analog: [-1 / 6, -1 / 12, 0, 1 / 12, 1 / 6], tri: [0, 1 / 3, 2 / 3], split: [0, 5 / 12, 7 / 12], tetra: [0, 0.25, 0.5, 0.75] }[mode];
   palette = Array.from({ length: palette.length }, (_, i) => { const k = Math.floor(i / offs.length), o = offs[i % offs.length]; return hex(k === 0 ? hsv2rgb(h + o, s, v) : k === 1 ? hsv2rgb(h + o, s * 0.55, Math.min(1, v + 0.2)) : hsv2rgb(h + o, s, v * 0.6)); });
-  hwSync(); toast('Right-click palette set from the ' + e.target.options[[...e.target.options].findIndex(o => o.value === mode)].text.toLowerCase() + ' harmony', 1800);
+  hwSync(); toast('Splash menu palette set from the ' + e.target.options[[...e.target.options].findIndex(o => o.value === mode)].text.toLowerCase() + ' harmony', 1800);
 });
 layoutRing(); hwReady = true; if (openPanel === '#pColor') renderHW();
 /* the Colour panel has two tabs: Colour (wheel, harmony, recent, palette) and Harmony wheel (the 7-colour right-click palette), which keeps the panel short */
@@ -4383,9 +4463,9 @@ renderMenu();
 
 /* pen and tablet support for the palette: the pen's side button, a Q hotkey (for tablet keys mapped to Q) and the pen's context-menu event */
 S.penBtn = store.get('penBtn', 'palette') === 'pick' ? 'pick' : 'palette'; $('#penBtn').value = S.penBtn;
-$('#penBtn').addEventListener('change', e => { S.penBtn = e.target.value === 'pick' ? 'pick' : 'palette'; store.set('penBtn', S.penBtn); toast(S.penBtn === 'palette' ? 'Pen side button opens the colour palette' : 'Pen side button is the eyedropper', 1600); });
+$('#penBtn').addEventListener('change', e => { S.penBtn = e.target.value === 'pick' ? 'pick' : 'palette'; store.set('penBtn', S.penBtn); toast(S.penBtn === 'palette' ? (S.rightMenu ? 'Pen side button opens the Splash menu' : 'Pen side button will open the Splash menu once it is on (Menu, Input)') : 'Pen side button is the eyedropper', 1600); });
 let lastPt = null; const trackPt = e => { lastPt = { x: e.clientX, y: e.clientY }; }; cv.addEventListener('pointermove', trackPt); cv.addEventListener('pointerdown', trackPt);
-function openRadialAtPointer() { if (TF.on) return; if (rw.open) { closeRadial(); return; } const r = cv.getBoundingClientRect(); openRadial({ clientX: lastPt ? lastPt.x : r.left + r.width / 2, clientY: lastPt ? lastPt.y : r.top + r.height / 2, pointerId: -1 }, true); }
+function openRadialAtPointer() { if (TF.on) return; if (rw.open) { closeRadial(); return; } if (!S.rightMenu) { toast('Splash menu is off (Menu, Input, Splash menu)', 1600); return; } const r = cv.getBoundingClientRect(); openRadial({ clientX: lastPt ? lastPt.x : r.left + r.width / 2, clientY: lastPt ? lastPt.y : r.top + r.height / 2, pointerId: -1 }, true); }
 /* hold Undo, then slide: left steps back, right steps forward; hold still to keep undoing */
 (function () {
   const b = $('#btnUndo'); let st = null, swallow = false;
@@ -4408,7 +4488,7 @@ function openRadialAtPointer() { if (TF.on) return; if (rw.open) { closeRadial()
   b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
 })();
 $('#btnPal').addEventListener('click', () => { if (rw.open) { closeRadial(); return; } const r = stage.getBoundingClientRect(); openRadial({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: -1 }, true); });
-cv.addEventListener('contextmenu', e => { if (e.pointerType === 'pen' && S.penBtn === 'palette' && !rw.open && drawPtr === null && performance.now() - (rw.lastClose || 0) > 500) openRadial(e, true); });
+cv.addEventListener('contextmenu', e => { if (e.pointerType === 'pen' && S.penBtn === 'palette' && S.rightMenu && !rw.open && drawPtr === null && performance.now() - (rw.lastClose || 0) > 500) openRadial(e, true); });
 
 // bring the interface back when a mouse or pen hovers at the very top edge of the canvas
 cv.addEventListener('pointermove', e => { if (S.fullscreen && S.uiHidden && drawPtr === null && e.pointerType !== 'touch' && e.clientY - cv.getBoundingClientRect().top < 6) setUIHidden(false, true); });
@@ -4631,7 +4711,7 @@ function brushPreview(b) {
   const sig = JSON.stringify(b) + cssVar('--ink'); const hit = previewCache.get(b.id); if (hit && hit.sig === sig) return hit.url;
   const E = previewEngine(); E._clear(E.active.t); E.undoStack = []; E.undoBytes = 0;
   const ink = cssRGB('--ink'); const size = clamp(sizePx('brush', b, 0.42), 3, 30);
-  E.beginStroke({ tool: 'brush', brush: b, color: ink, color2: ink, size, opacity: 1, seed: 7, zoom: 1 });
+  E.beginStroke({ tool: 'brush', brush: b, color: ink, color2: b.border ? cssRGB('--accent') : ink, size, opacity: 1, seed: 7, zoom: 1 });
   for (let k = 0; k <= 90; k++) { const t = k / 90; E.strokeSample({ x: 16 + t * 328, y: 38 + Math.sin(t * Math.PI * 2) * 12, p: 0.12 + 0.88 * Math.pow(Math.sin(t * Math.PI), 0.7), tilt: 0.2, az: 0, twist: 0, t: k * 5 }); }
   E.endStroke();
   const img = E.readTransparent(); const c = document.createElement('canvas'); c.width = 360; c.height = 76; c.getContext('2d').putImageData(img, 0, 0);
@@ -4738,7 +4818,7 @@ $('#btnDupBrush').addEventListener('click', () => {
 });
 
 // import .brush files (JSON: one brush, an array of brushes, or { brushes: [...] })
-const BRUSH_ENUMS = { shape: SHAPES, grain: GRAINS, grainMode: ['texturized', 'moving'], rotation: ['follow', 'fixed', 'pen'], render: ['glaze', 'uniform', 'buildup', 'wet'], mix: ['pigment', 'rgb'] };
+const BRUSH_ENUMS = { shape: SHAPES, grain: GRAINS, grainMode: ['texturized', 'moving'], rotation: ['follow', 'fixed', 'pen'], render: ['glaze', 'uniform', 'buildup', 'wet'], mix: ['pigment', 'rgb'], borderSrc: ['secondary', 'own'] };
 function sanitizeBrush(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const out = {};
@@ -4746,6 +4826,7 @@ function sanitizeBrush(raw) {
     if (!(k in raw)) continue; const v = raw[k], d = BASE[k];
     if (typeof d === 'number') { if (typeof v === 'number' && isFinite(v)) out[k] = clamp(v, -1000, 5000); }
     else if (typeof d === 'boolean') { if (typeof v === 'boolean') out[k] = v; }
+    else if (k === 'borderHex') { if (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v.toLowerCase(); }
     else if (typeof d === 'string') { if (BRUSH_ENUMS[k] && BRUSH_ENUMS[k].includes(v)) out[k] = v; }
   }
   const b = full(out);
@@ -4790,6 +4871,7 @@ const GROUPS = [
   { id: 'taper', name: 'Taper', fields: [['taperStart', 'Start length', 0, 200, 1, 'px'], ['taperEnd', 'End length', 0, 200, 1, 'px'], ['taperTip', 'Tip size', 0, 1, 0.01, '%'], ['taperOpacity', 'Fade opacity in tapers', 'bool']] },
   { id: 'shape', name: 'Shape', fields: [['shape', 'Shape', 'shape'], ['rotation', 'Rotation', 'seg', [['follow', 'Follow stroke'], ['fixed', 'Fixed'], ['pen', 'Pen direction']]], ['angle', 'Angle', 0, 360, 1, '°'], ['roundness', 'Roundness', 0.05, 1, 0.01, '%'], ['tiltRoundness', 'Tilt flattens shape', 0, 1, 0.01, '%'], ['scatter', 'Rotation scatter', 0, 180, 1, '°'], ['twistRotate', 'Barrel roll turns shape', 'bool']] },
   { id: 'grain', name: 'Grain', fields: [['grain', 'Texture', 'seg', GRAINS.map(g => [g, g === 'none' ? 'None' : g[0].toUpperCase() + g.slice(1)])], ['grainMode', 'Behaviour', 'seg', [['texturized', 'Stays on canvas'], ['moving', 'Moves with stroke']]], ['grainScale', 'Scale', 0.1, 3, 0.01, 'x'], ['grainDepth', 'Depth', 0, 1, 0.01, '%'], ['grainContrast', 'Contrast', 0.2, 3, 0.01, 'x'], ['grainBright', 'Brightness', -0.5, 0.5, 0.01, '±']] },
+  { id: 'border', name: 'Border', note: 'Gives every stroke a coloured edge. The stroke is painted in your main colour, with the border colour around it. Set the width above 0 to turn it on.', fields: [['border', 'Border width', 0, 1, 0.01, '%'], ['borderSrc', 'Border colour', 'seg', [['secondary', 'Secondary colour'], ['own', 'Own colour']]], ['borderHex', 'Own colour', 'color']] },
   { id: 'render', name: 'Rendering', fields: [['render', 'Mode', 'seg', [['glaze', 'Glaze'], ['uniform', 'Even'], ['buildup', 'Build-up'], ['wet', 'Wet mix']]], ['flow', 'Flow', 0, 1, 0.01, '%'], ['wetEdges', 'Wet edges', 0, 1, 0.01, '%']] },
   { id: 'wet', name: 'Wet mix', note: 'Used when Rendering is set to Wet mix.', fields: [['pull', 'Pull (picks up paint)', 0, 1, 0.01, '%'], ['charge', 'Charge (paint on the brush)', 0, 1, 0.01, '%'], ['attack', 'Attack', 0, 1, 0.01, '%'], ['dilution', 'Dilution', 0, 1, 0.01, '%'], ['baseLoad', 'Paint left when dry', 0, 1, 0.01, '%'], ['wetBlur', 'Blur', 0, 1, 0.01, '%'], ['mix', 'Colour mixing', 'seg', [['pigment', 'Pigment'], ['rgb', 'Blend (RGB)']]]] },
   { id: 'colour', name: 'Colour dynamics', fields: [['stampHue', 'Hue jitter per stamp', 0, 1, 0.01, '%'], ['stampSat', 'Saturation jitter per stamp', 0, 1, 0.01, '%'], ['stampBri', 'Brightness jitter per stamp', 0, 1, 0.01, '%'], ['strokeHue', 'Hue jitter per stroke', 0, 1, 0.01, '%'], ['strokeSat', 'Saturation jitter per stroke', 0, 1, 0.01, '%'], ['strokeBri', 'Brightness jitter per stroke', 0, 1, 0.01, '%'], ['pressureSecondary', 'Light pressure mixes in secondary colour', 0, 1, 0.01, '%'], ['pressureHue', 'Light pressure shifts hue', -1, 1, 0.01, '±'], ['pressureBri', 'Light pressure darkens', 0, 1, 0.01, '%']] },
@@ -4810,6 +4892,9 @@ const STUDIO_HINTS = {
   strandVar: 'Makes some strands lighter than others, so the stroke has streaks like real bristles.',
   jitterSize: 'Randomly makes each stamp a little bigger or smaller. Good for rough, organic edges.',
   jitterOpacity: 'Randomly makes each stamp a little lighter or darker. Gives a speckled, uneven density.',
+  border: 'How wide the coloured edge around the stroke is, as a share of the brush size. 0 = no border. The border follows the stroke, so it gets thinner where pressure or the start taper makes the stroke thinner.',
+  borderSrc: '<b>Secondary colour</b>: the border uses your second colour (the small swatch behind the main one; press X to swap the two). Quick to change while painting. <b>Own colour</b>: the brush keeps its own border colour, set below, whatever colours you paint with.',
+  borderHex: 'The border colour this brush keeps when Border colour is set to Own colour. Picking a colour here switches it to Own colour.',
   streamline: 'Smooths out the wobble of your hand by letting the line trail slightly behind your pen. Higher = smoother, longer curves, but the line lags more. At 0 it follows your pen exactly.',
   taperStart: 'How long, in pixels, the stroke takes to grow from a thin tip to full width at the start. 0 = no taper at the start.',
   taperEnd: 'How long, in pixels, the stroke takes to shrink to a point at the end, when you lift the pen. 0 = no taper at the end.',
@@ -4920,6 +5005,8 @@ function renderStudio() {
     } else if (a === 'seg' || a === 'bool') {
       const opts = a === 'bool' ? [[false, 'Off'], [true, 'On']] : b2; row.innerHTML = `<label>${label}</label><span></span><div class="seg"></div>`; const seg = row.querySelector('.seg');
       for (const [v, t] of opts) { const btn = document.createElement('button'); btn.textContent = t; btn.classList.toggle('on', studio.b[k] === v); btn.addEventListener('click', () => { studio.b[k] = v; renderStudio(); }); seg.appendChild(btn); }
+    } else if (a === 'color') {
+      row.innerHTML = `<label for="${id}">${label}</label><span></span><input id="${id}" type="color" style="width:64px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer">`; const inp = row.querySelector('input'); inp.value = /^#[0-9a-f]{6}$/i.test(studio.b[k] || '') ? studio.b[k] : '#ffd23f'; inp.addEventListener('input', () => { studio.b[k] = inp.value; if (studio.b.borderSrc !== 'own') { studio.b.borderSrc = 'own'; renderStudio(); } });
     } else if (a === 'text') {
       row.innerHTML = `<label for="${id}">${label}</label><span></span><input id="${id}" type="text" style="grid-column:1/-1" maxlength="40">`; const inp = row.querySelector('input'); inp.value = studio.b[k]; inp.addEventListener('input', () => { studio.b[k] = inp.value.trim() || 'Untitled brush'; });
     } else if (a === 'select') {
@@ -5342,7 +5429,7 @@ $$('#pMenu [data-act]').forEach(b => b.addEventListener('click', () => {
   if (a === 'fullscreen') { setFullscreenMode(!S.fullscreen); closePanels(); return; }
   if (a === 'preview') { pvSet(!PV.on); closePanels(); return; }
   if (a === 'navigator') { nvSet(!NV.on); closePanels(); return; }
-  if (a === 'rightmenu') { S.rightMenu = !S.rightMenu; store.set('rightMenu', S.rightMenu); if (!S.rightMenu && rw.open) closeRadial(); renderMenu(); toast(S.rightMenu ? 'Right-click menu on' : 'Right-click menu off', 1200); return; }
+  if (a === 'rightmenu') { S.rightMenu = !S.rightMenu; store.set('rightMenu', S.rightMenu); if (!S.rightMenu && rw.open) closeRadial(); renderMenu(); toast(S.rightMenu ? 'Splash menu on (right-click, pen side button and Q)' : 'Splash menu off (right-click, pen side button and Q)', 1600); return; }
   if (a === 'finger') { S.finger = !S.finger; renderMenu(); toast(S.finger ? 'Finger painting on' : 'Finger painting off — fingers only navigate', 1200); return; }
   if (a === 'timetrack') { ttToggle(); renderMenu(); return; }
   if (a === 'circlelock') { toggleCircleLock(); renderMenu(); return; }
@@ -5411,7 +5498,7 @@ const SHORTCUTS = {
     ['D', 'Switch the dial and wheel between zoom, rotate and moving through the layers'],
     ['Alt + click', 'Pick a colour'],
     ['Middle mouse button + drag', 'Pan'],
-    ['Right-click', 'Open the colour palette and quick tools'],
+    ['Right-click, pen side button or Q', 'Open the Splash menu (colour palette and quick tools). Turn it off in Menu, Input, Splash menu'],
     ['?', 'Open this list']
   ],
   touch: [
@@ -6656,6 +6743,7 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
     grid.appendChild(w);
   }
   async function galleryRender() {
+    galDrag = null; galDropHide();
     grid.textContent = 'Loading…';
     let info, items; try { info = await app.info(); if (info.web && info.state !== 'granted') { webGate(info); return; } items = await app.list(); cols = await app.collections(); } catch (err) { grid.textContent = (app.web && app.lastError()) || 'Could not read the gallery folder.'; return; }
     $('#galFolder').textContent = info.folder; $('#galReset').hidden = info.isDefault; if (info.web) webBar(info); $('#galAuto').checked = G.enabled; $('#galStart').checked = store.get('galleryOnStart', true); grid.textContent = '';
@@ -6670,7 +6758,7 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
       const bar = document.createElement('div'); bar.className = 'gbar';
       const bk = document.createElement('button'); bk.className = 'pill'; bk.textContent = '← All paintings'; bk.addEventListener('click', () => { galView = null; galleryRender(); });
       const ti = document.createElement('b'); ti.textContent = cur.name; bar.append(bk, ti); grid.appendChild(bar);
-      if (!cur.items.length) { const p = document.createElement('p'); p.className = 'galEmpty'; p.textContent = 'This collection is empty. Use a painting\u2019s Collection button, or drag a painting onto the collection, to add it.'; grid.appendChild(p); }
+      if (!cur.items.length) { const p = document.createElement('p'); p.className = 'galEmpty'; p.textContent = 'This collection is empty. Drag a painting onto the collection (a bar with all your collections appears while you drag), or use a painting\u2019s Collection button.'; grid.appendChild(p); }
       const shown = galArrange(cur.items.map(n => by.get(n))); for (const it of shown) grid.appendChild(tile(it)); if (cur.items.length && !shown.length) { const p = document.createElement('p'); p.className = 'galEmpty'; p.textContent = 'Nothing in this collection matches \u201c' + $('#galSearch').value.trim() + '\u201d.'; grid.appendChild(p); }
       return;
     }
@@ -6707,7 +6795,7 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
     bu.addEventListener('click', async () => { cols = cols.filter(x => x !== c); await colSave(); toast('Collection dissolved. The paintings are kept.', 1800); galleryRender(); });
     btns.append(bo, br, bu); t.append(img, meta, btns);
     t.addEventListener('dragover', e => { if (e.dataTransfer && e.dataTransfer.types.indexOf('text/x-artysh-painting') >= 0) { e.preventDefault(); t.classList.add('dropok'); } });
-    t.addEventListener('dragleave', () => t.classList.remove('dropok'));
+    t.addEventListener('dragleave', e => { if (!t.contains(e.relatedTarget)) t.classList.remove('dropok'); });
     t.addEventListener('drop', async e => { t.classList.remove('dropok'); const n = e.dataTransfer && e.dataTransfer.getData('text/x-artysh-painting'); if (!n) return; e.preventDefault(); await addToCol(n, c.id); });
     return t;
   }
@@ -6740,6 +6828,30 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
       if (cur) { const rb = document.createElement('button'); rb.textContent = 'Remove from \u201c' + cur.name + '\u201d'; rb.addEventListener('click', async () => { closePop(); cur.items = cur.items.filter(n => n !== name); await colSave(); galleryRender(); }); p.appendChild(rb); }
     });
   }
+  /* While a painting is being dragged, a bar over the search row lists every collection (plus No collection and New collection),
+     so it can be dropped into any collection from any view, even inside another collection or scrolled far down. */
+  const galDropBar = document.createElement('div'); galDropBar.id = 'galDropBar'; galDropBar.hidden = true;
+  function galDropHide() { galDropBar.hidden = true; galDropBar.querySelectorAll('.over').forEach(b => b.classList.remove('over')); }
+  function galDropShow(name) {
+    const box = $('#dlgGallery .dialog'), tools = $('#dlgGallery .gtools'); if (!box || !tools) return;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    if (galDropBar.parentNode !== box) box.appendChild(galDropBar);
+    galDropBar.textContent = ''; const cur = colOf(name);
+    const h = document.createElement('span'); h.className = 'gh'; h.textContent = 'Drop it on a collection:'; galDropBar.appendChild(h);
+    const chip = (label, tip, act, here) => {
+      const b = document.createElement('div'); b.className = 'dchip' + (here ? ' cur' : ''); b.textContent = label; b.title = tip; galDropBar.appendChild(b); if (here) return;
+      b.addEventListener('dragenter', e => { if (!galDrag) return; e.preventDefault(); b.classList.add('over'); });
+      b.addEventListener('dragover', e => { if (!galDrag) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; b.classList.add('over'); });
+      b.addEventListener('dragleave', e => { if (!b.contains(e.relatedTarget)) b.classList.remove('over'); });
+      b.addEventListener('drop', e => { e.preventDefault(); const nm = galDrag || e.dataTransfer.getData('text/x-artysh-painting'); galDrag = null; galDropHide(); if (nm) act(nm); });
+    };
+    for (const c of cols) { const here = !!cur && cur.id === c.id; chip((here ? '\u2713 ' : '') + c.name, here ? 'It is already in this collection' : 'Put it in \u201c' + c.name + '\u201d', nm => addToCol(nm, c.id), here); }
+    if (cur) chip('No collection', 'Take it out of \u201c' + cur.name + '\u201d', async nm => { cur.items = cur.items.filter(x => x !== nm); await colSave(); toast('Taken out of \u201c' + cur.name + '\u201d', 1500); galleryRender(); });
+    chip('+ New collection\u2026', 'Make a new collection with this painting in it', nm => openPop($('#galNewCol'), p => nameBox(p, 'Name the new collection', async v => { cols.push({ id: newId(), name: v, items: [] }); await colSave(); await addToCol(nm, cols[cols.length - 1].id); })));
+    const r = tools.getBoundingClientRect(), br = box.getBoundingClientRect();
+    Object.assign(galDropBar.style, { left: (r.left - br.left) + 'px', top: (r.top - br.top - 4) + 'px', width: r.width + 'px', minHeight: (r.height + 8) + 'px' });
+    galDropBar.hidden = false;
+  }
   function tile(it) {
     const t = document.createElement('div'); t.className = 'gtile' + (it.name === G.file ? ' now' : '');
     const img = document.createElement('div'); img.className = 'gimg'; img.title = 'Open';
@@ -6767,10 +6879,10 @@ var G = { on: !!window.artishApp, enabled: !!window.artishApp && store.get('gall
     const r2 = document.createElement('div'); r2.style.cssText = 'display:flex;gap:4px;flex-basis:100%'; bc.style.flexBasis = '0'; r2.append(bc, bdup);
     btns.style.flexWrap = 'wrap'; btns.append(bo, br, bd, r2); t.append(img, meta, btns);
     t.addEventListener('dragover', e => { if (!galDrag || galDrag === it.name || galQ()) return; e.preventDefault(); const r = t.getBoundingClientRect(), af = e.clientX > r.left + r.width / 2; t.classList.toggle('dropL', !af); t.classList.toggle('dropR', af); });
-    t.addEventListener('dragleave', () => t.classList.remove('dropL', 'dropR'));
+    t.addEventListener('dragleave', e => { if (!t.contains(e.relatedTarget)) t.classList.remove('dropL', 'dropR'); });
     t.addEventListener('drop', e => { if (!galDrag || galDrag === it.name || galQ()) return; e.preventDefault(); const af = t.classList.contains('dropR'); t.classList.remove('dropL', 'dropR'); galMove(galDrag, it.name, af); });
-    t.addEventListener('dragend', () => { galDrag = null; });
-    t.draggable = true; t.addEventListener('dragstart', e => { galDrag = it.name; e.dataTransfer.setData('text/x-artysh-painting', it.name); e.dataTransfer.effectAllowed = 'move'; });
+    t.addEventListener('dragend', () => { galDrag = null; t.classList.remove('dragging'); galDropHide(); });
+    t.draggable = true; t.addEventListener('dragstart', e => { galDrag = it.name; e.dataTransfer.setData('text/x-artysh-painting', it.name); e.dataTransfer.effectAllowed = 'move'; t.classList.add('dragging'); setTimeout(() => { if (galDrag === it.name) galDropShow(it.name); }, 0); });
     return t;
   }
   async function galleryOpen(name) {
